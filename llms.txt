@@ -1,0 +1,31 @@
+# Danny Gong
+
+> Web developer and AI specialist in Austin, Texas. Builds custom, fast, SEO-ready websites for businesses. Also an ASL interpreter (owner of New Media Interpreting LLC), Texas realtor, and YouTube creator.
+
+## Contact
+- Email: dannygong@dannygong.com
+- LinkedIn: https://www.linkedin.com/in/danny-gong
+
+## Service
+- Websites for businesses: custom design and build on Cloudflare Pages and Workers, fast pages, SEO, lead capture, multilingual sites, and AI-assisted workflows with human approval.
+
+## Work (built for clients and portfolio projects)
+- [Graceful World Realty](https://gracefulpark.com): A full revamp of the website for Graceful World Realty, a real estate brokerage serving Queens and NYC.
+- [Kakaʻako Condo Guide](https://kakaakocondoguide.com): A condo guide for Kakaʻako and Ward Village in Honolulu, covering new towers, pre-sales, and resale condos.
+- [Kakaʻako Expert](https://kakaakoexpert.com): A condo and news site for Kakaʻako and Ward Village, rebuilt to be much lighter and faster.
+- [Waiakoa Condo](https://waiakoacondo.com): A single-building site for Waiakoa Residences in Kakaʻako, with dedicated pages for the questions buyers ask.
+- [Hoʻopili Homes](https://hoopilihomesforsale.com): A community guide to new homes at Hoʻopili in Ewa Beach and East Kapolei, Oʻahu.
+- [Koa Ridge Home](https://koaridgehome.com): A community guide to Koa Ridge in Central Oʻahu, near Waipio.
+- [Honolulu Home Build](https://honoluluhomebuild.com): A website for a Honolulu home-renovation business, built around free estimate requests.
+- [Woof Meow Buddy](https://woofmeowbuddy.com): A website for Woof Meow Buddy, a luxury pet-care concierge in Austin.
+
+## Channels
+- [@DeafJapanTV](https://www.youtube.com/@DeafJapanTV): Explainers on Japanese Sign Language, American Sign Language, Japanese, and English.
+- [@NewMediaInterpreting](https://www.youtube.com/@NewMediaInterpreting): Technical and other content interpreted into ASL, from the New Media Interpreting channel.
+- [@alohalifenow6305](https://www.youtube.com/@alohalifenow6305): Local businesses, real estate, and interesting places in Hawaiʻi.
+
+## Elsewhere
+- New Media Interpreting: https://www.newmediainterpreting.com/
+- X (@dannygong): https://x.com/dannygong
+- TikTok (@dannygongrealtor): https://www.tiktok.com/@dannygongrealtor
+- Facebook: https://www.facebook.com/profile.php?id=61560786146782

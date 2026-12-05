@@ -92,7 +92,8 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const gateOn = env.GATE_ON;
   const gated = gateOn === undefined || gateOn === null || gateOn === '' || gateOn === '1';
-  if (!gated) return withPreviewHeaders(await next());
+  // When the gate is off, pass the asset through unchanged (no noindex/no-store override).
+  if (!gated) return next();
 
   const user = env.DEMO_USER;
   const pass = env.DEMO_PASS;

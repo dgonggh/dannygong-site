@@ -1,2 +1,11 @@
 .DS_Store
 node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+__pycache__/
+*.pyc

@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Generate the static site (HTML, CSS, and SEO files) at the repository root."""
+import html, json, re, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from content import *
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = Path(__file__).resolve().parent / "src"
+OUT = ROOT
+esc = html.escape
+
+ICONS = {
+ "x": '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.76 10.8 21.4 2h-2.16l-6.62 7.63L7.3 2H2.5l8.03 11.62L2.5 22h2.16l7.03-8.1L16.7 22h4.8L13.76 10.8Zm-2.49 2.87-.81-1.15L5.2 3.5h2.8l5.21 7.43.81 1.15 6.84 9.76h-2.8l-5.79-8.17Z"/></svg>',
+ "tiktok": '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.2 3h2.12c.18 1.53 1.1 2.86 2.4 3.62 1.02.6 2.16.8 3.28.8v2.2c-1.5-.02-2.96-.4-4.28-1.12v6.7a6.7 6.7 0 1 1-6.7-6.7c.28 0 .55.02.82.07v2.3a4.4 4.4 0 1 0 3.36 4.27V3Z"/></svg>',
+ "linkedin": '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 9.3H3.9V20h2.6V9.3ZM5.2 4A1.55 1.55 0 1 0 5.2 7.1 1.55 1.55 0 0 0 5.2 4ZM20.1 20h-2.6v-5.7c0-1.55-.53-2.6-1.87-2.6-1.02 0-1.63.69-1.9 1.36-.1.24-.12.58-.12.92V20h-2.6s.03-8.72 0-10.7h2.6v1.52c.35-.53 1.53-1.72 3.73-1.72 2.72 0 4.76 1.78 4.76 5.6V20Z"/></svg>',
+ "facebook": '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.5 8.5V6.8c0-.7.15-1.1 1.15-1.1h1.35V3h-2.2C11.9 3 11 4.7 11 6.6v1.9H9v2.7h2V21h3.5v-9.8h2.35l.35-2.7H14.5Z"/></svg>',
+ "youtube": '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg>',
+ "instagram": '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7.4A4.6 4.6 0 1 0 16.6 12 4.6 4.6 0 0 0 12 7.4Zm0 7.6A3 3 0 1 1 15 12a3 3 0 0 1-3 3Zm5.85-8.7a1.08 1.08 0 1 1-1.08-1.08 1.08 1.08 0 0 1 1.08 1.08ZM20.5 7.15a5.86 5.86 0 0 0-1.6-4.16 5.86 5.86 0 0 0-4.16-1.6c-1.64-.1-6.55-.1-8.19 0A5.9 5.9 0 0 0 2.4 7.14c-.1 1.64-.1 6.55 0 8.19a5.86 5.86 0 0 0 1.6 4.16 5.9 5.9 0 0 0 4.16 1.6c1.64.1 6.55.1 8.19 0a5.86 5.86 0 0 0 4.16-1.6 5.86 5.86 0 0 0 1.6-4.16c.1-1.64.1-6.54 0-8.18ZM18.2 17.7a3.34 3.34 0 0 1-1.88 1.88c-1.3.52-4.39.4-5.32.4s-4.03.11-5.32-.4A3.34 3.34 0 0 1 3.8 17.7c-.52-1.3-.4-4.39-.4-5.32s-.11-4.03.4-5.32A3.34 3.34 0 0 1 5.68 5.18c1.3-.52 4.39-.4 5.32-.4s4.03-.11 5.32.4A3.34 3.34 0 0 1 18.2 6.06c.52 1.3.4 4.39.4 5.32s.12 4.03-.4 5.32Z"/></svg>',
+}
+def line_icon(paths):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{paths}</svg>'
+FEAT_ICONS = {
+ "layout": line_icon('<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18"/><path d="M9 21V9"/>'),
+ "zap": line_icon('<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>'),
+ "search": line_icon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'),
+ "mail": line_icon('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/>'),
+ "globe": line_icon('<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 4 6 4 9.5s-1.4 6.8-4 9.5c-2.6-2.7-4-6-4-9.5s1.4-6.8 4-9.5z"/>'),
+ "sparkle": line_icon('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>'),
+}
+ARROW_UR = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
+ARROW_R = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
+NEWTAB = '<span class="sr-only"> (opens in a new tab)</span>'
+EXT = 'target="_blank" rel="noopener noreferrer"'
+
+def socials(extra_class=""):
+    items = []
+    for key, label, aria, url in SOCIALS:
+        plat = aria.split(" (")[0]
+        pre = "" if plat == label else f'<span class="sr-only">{esc(plat)}: </span>'
+        items.append(f'<li><a href="{url}" {EXT}>{ICONS[key]}<span>{pre}{esc(label)}{NEWTAB}</span></a></li>')
+    return f'<ul class="socials {extra_class}" aria-label="Social profiles">' + "".join(items) + "</ul>"
+
+def img(slug, alt, eager=False):
+    return (f'<img src="/assets/img/{slug}-1100.webp" srcset="/assets/img/{slug}-640.webp 640w, /assets/img/{slug}-1100.webp 1100w" '
+            f'sizes="(min-width: 861px) 560px, calc(100vw - 32px)" width="1100" height="688" alt="{esc(alt)}" loading="lazy" decoding="async">')
+
+def header(home=False):
+    p = "" if home else "/"
+    return f'''<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Danny Gong, home"><img src="/favicon.svg" width="28" height="28" alt="" decoding="async"><span>Danny Gong</span></a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="{p}#services">Services</a></li>
+        <li><a href="{p}#work">Work</a></li>
+        <li><a href="{p}#ai">AI</a></li>
+        <li><a href="{p}#youtube">YouTube</a></li>
+        <li><a href="{p}#about">About</a></li>
+        <li><a href="{p}#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="{MAILTO_WORK}">Work with me</a>
+  </div>
+</header>'''
+
+def footer():
+    return f'''<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="credit">Website by Danny Gong, Web Developer and AI Specialist</p>
+      <p class="copyright">© 2026 Danny Gong · Austin, Texas</p>
+    </div>
+    {socials()}
+  </div>
+</footer>'''
+
+def project(p, idx):
+    pid = f"project-{p['slug']}"
+    feats = "".join(f"<li>{esc(f)}</li>" for f in p["features"])
+    tags = "".join(f"<li>{esc(t)}</li>" for t in p["tags"])
+    return f'''
+      <article class="project" id="{pid}" aria-labelledby="{pid}-title">
+        <figure class="project-media">{img(p["slug"], p["alt"])}</figure>
+        <div class="project-body">
+          <p class="project-kicker">Built for {esc(p["built_for"])} · {esc(p["kind"])}</p>
+          <h3 id="{pid}-title">{esc(p["title"])}</h3>
+          <p class="project-desc">{esc(p["desc"])}</p>
+          <p class="mini-label">Key features</p>
+          <ul class="features">{feats}</ul>
+          <ul class="tags" aria-label="Project tags">{tags}</ul>
+          <a class="project-link" href="{p["url"]}" {EXT}>Visit {esc(p["domain"])} {ARROW_UR}{NEWTAB}</a>
+        </div>
+      </article>'''
+
+def upcoming(u):
+    bf = f'<p class="project-kicker">Built for {esc(u["built_for"])}</p>' if u["built_for"] else '<p class="project-kicker">Portfolio project</p>'
+    return f'''
+        <article>
+          <span class="status">{esc(u["status"])}</span>
+          {bf}
+          <h4>{esc(u["title"])}</h4>
+          <p>{esc(u["desc"])}</p>
+        </article>'''
+
+def person_ld():
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person", "@id": SITE + "#person", "name": "Danny Gong", "url": SITE,
+          "jobTitle": "Web Developer and AI Specialist",
+          "description": "Web developer and AI specialist, since 2025, who builds custom websites for businesses. Also an ASL interpreter, Texas realtor, and YouTube creator in Austin, Texas.",
+          "email": EMAIL,
+          "image": SITE + "assets/img/og-image.png",
+          "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}},
+          "worksFor": {"@type": "Organization", "name": "New Media Interpreting LLC", "url": NMI_URL},
+          "knowsLanguage": ["English", "American Sign Language", "Japanese Sign Language", "International Sign"],
+          "knowsAbout": ["Web development", "Website SEO", "AI-assisted workflows", "Cloudflare", "American Sign Language interpreting", "Real estate"],
+          "sameAs": SAME_AS,
+          "mainEntityOfPage": SITE,
+        },
+        {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": "Danny Gong", "inLanguage": "en-US", "publisher": {"@id": SITE + "#person"}},
+      ],
+    }
+
+def head(title, desc, canonical, robots="index,follow,max-image-preview:large", extra=""):
+    og_img = SITE + "assets/img/og-image.png"
+    return f'''<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <meta name="robots" content="{robots}">
+  <meta name="author" content="Danny Gong">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="{canonical}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Danny Gong">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="{og_img}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{esc(OG_ALT)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@dannygong">
+  <meta name="twitter:creator" content="@dannygong">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(desc)}">
+  <meta name="twitter:image" content="{og_img}">
+  <meta name="twitter:image:alt" content="{esc(OG_ALT)}">
+  <link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+{extra}</head>'''
+
+def build_index():
+    feats = "".join(f'''
+        <li class="feature"><span class="ico">{FEAT_ICONS[k]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>''' for k, t, d in FEATURES)
+    projects = "".join(project(p, i) for i, p in enumerate(PROJECTS))
+    ups = "".join(upcoming(u) for u in UPCOMING)
+    tiles = "".join(f'''
+        <li class="tile"><p class="num">{i:02d}</p><h3>{esc(t)}</h3><p>{esc(d)}</p></li>''' for i, (t, d) in enumerate(AI_TILES, 1))
+    yts = ""
+    for y in YOUTUBE:
+        stat = f'<p class="yt-stat">{esc(y["stat"])}</p><p class="yt-stat-label">{esc(y["stat_label"])}</p>' if y.get("stat") else ""
+        yts += f'''
+        <article class="yt-card">
+          <h3>{esc(y["handle"])}</h3>
+          {stat}
+          <p>{esc(y["desc"])}</p>
+          <a class="text-link" href="{y["url"]}" {EXT}>Watch on YouTube {ARROW_UR}<span class="sr-only"> {esc(y["handle"])} (opens in a new tab)</span></a>
+        </article>'''
+    roles = "".join(f'''
+          <article class="role"><h3>{esc(t)}</h3><p>{esc(d)}</p></article>''' for t, d in ROLES)
+    chips = "".join(f"<li>{esc(c)}</li>" for c in SKILL_CHIPS)
+    tl = "".join(f'''
+          <li><span class="when">{esc(w)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>''' for w, t, d in TIMELINE)
+    caps = "".join(f"<li>{esc(c)}</li>" for c in CAPABILITIES)
+    ld = json.dumps(person_ld(), ensure_ascii=False, indent=2)
+    extra = f'  <script type="application/ld+json">\n{ld}\n  </script>\n'
+    return f'''<!DOCTYPE html>
+<html lang="en">
+{head(TITLE, DESCRIPTION, SITE, extra=extra)}
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+{header(home=True)}
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Austin, Texas</p>
+        <h1 id="hero-title">Danny Gong</h1>
+        <p class="lede">Web developer and AI specialist, since 2025. I build custom websites for businesses — and I interpret in ASL, work in real estate, and create on YouTube.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#work">View work</a>
+          <a class="btn btn-secondary" href="{MAILTO}">Contact</a>
+          <a class="btn btn-text" href="{LINKEDIN}" {EXT}>LinkedIn {ARROW_UR}{NEWTAB}</a>
+        </div>
+        {socials()}
+      </div>
+      <aside class="glance" aria-label="At a glance">
+        <ul>
+          <li><a href="#services"><strong>Web developer and AI specialist</strong><span class="sub">Custom websites for businesses, with AI-assisted workflows, since 2025</span><span class="arrow">{ARROW_R}</span></a></li>
+          <li><a href="#about"><strong>ASL interpreter</strong><span class="sub">Owner of New Media Interpreting LLC</span><span class="arrow">{ARROW_R}</span></a></li>
+          <li><a href="#about"><strong>Realtor in Texas</strong><span class="sub">Agent recruiter for Graceful World Realty</span><span class="arrow">{ARROW_R}</span></a></li>
+          <li><a href="#youtube"><strong>YouTube creator</strong><span class="sub">@DeafJapanTV, @NewMediaInterpreting, @alohalifenow6305</span><span class="arrow">{ARROW_R}</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="capabilities"><div class="container"><ul aria-label="What I build with">{caps}</ul></div></div>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Services</p>
+        <h2 id="services-title">Websites for businesses</h2>
+        <p class="lead">I design and build custom sites for clients — not template themes. The work is meant to load quickly, show up in search, and turn visitors into inquiries.</p>
+      </div>
+      <ul class="feature-grid">{feats}
+      </ul>
+      <div class="cta-band">
+        <div>
+          <h3>Need a website for your business?</h3>
+          <p>Tell me what you do and who you want to reach. I’ll reply by email.</p>
+        </div>
+        <a class="btn btn-light" href="{MAILTO_WORK}">Work with me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="band" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Portfolio</p>
+        <h2 id="work-title">Featured work</h2>
+        <p class="lead">Client and portfolio websites I’ve built. Each one opens the live site in a new tab.</p>
+      </div>
+      <div class="projects">{projects}
+      </div>
+      <h3 class="upcoming-title">On the way</h3>
+      <div class="upcoming">{ups}
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" aria-labelledby="ai-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">AI</p>
+        <h2 id="ai-title">How I use AI</h2>
+        <p class="lead">AI is part of how I build and maintain sites. Assistants handle routine work and report back, and I approve anything that goes live, costs money, or reaches a real person.</p>
+      </div>
+      <ul class="tile-grid">{tiles}
+      </ul>
+      <p class="callout">I approve every deploy, every spend, and every message to a real person.</p>
+    </div>
+  </section>
+
+  <section id="youtube" class="band" aria-labelledby="youtube-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Channels</p>
+        <h2 id="youtube-title">YouTube</h2>
+        <p class="lead">Three channels, each with a different job.</p>
+      </div>
+      <div class="yt-grid">{yts}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="kicker">About</p>
+          <h2 id="about-title">Websites, sign language, and real estate</h2>
+          <p class="lead">I’m based in Austin, Texas. Since 2025 I have built websites and AI-assisted workflows for businesses. I also interpret in ASL and work in real estate.</p>
+          <div class="role-list">{roles}
+          </div>
+          <ul class="chips" aria-label="Skills and languages">{chips}</ul>
+        </div>
+        <div>
+          <p class="kicker">Timeline</p>
+          <ol class="timeline">{tl}
+          </ol>
+        </div>
+      </div>
+
+      <div class="nmi" id="nmi">
+        <img src="/assets/img/nmi-1100.webp" srcset="/assets/img/nmi-640.webp 640w, /assets/img/nmi-1100.webp 1100w" sizes="(min-width: 861px) 440px, calc(100vw - 32px)" width="1100" height="688" alt="Homepage of New Media Interpreting with the tagline “A collection of interpreted and translated works.”" loading="lazy" decoding="async">
+        <div class="nmi-body">
+          <p class="kicker">Interpreting</p>
+          <h3>New Media Interpreting LLC</h3>
+          <p>I own New Media Interpreting, an ASL interpreting business. Its YouTube channel, @NewMediaInterpreting, interprets technical content into ASL.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{NMI_URL}" {EXT}>Visit newmediainterpreting.com {ARROW_UR}{NEWTAB}</a>
+            <a class="btn btn-secondary" href="https://www.youtube.com/@NewMediaInterpreting" {EXT}>YouTube channel {ARROW_UR}{NEWTAB}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-panel">
+        <p class="kicker">Contact</p>
+        <h2 id="contact-title">Work with me</h2>
+        <p class="lead">If you need a website for your business, or you want to talk about interpreting, real estate, or a collaboration, send me an email.</p>
+        <a class="contact-email" href="{MAILTO}">{EMAIL}</a>
+        <div class="cta-row">
+          <a class="btn btn-light" href="{MAILTO_WORK}">Email about a website</a>
+          <a class="btn btn-outline-light" href="{LINKEDIN}" {EXT}>LinkedIn {ARROW_UR}{NEWTAB}</a>
+        </div>
+        <p class="contact-note">Based in Austin, Texas.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+{footer()}
+</body>
+</html>
+'''
+
+def build_404():
+    return f'''<!DOCTYPE html>
+<html lang="en">
+{head("Page not found | Danny Gong", "This page could not be found.", SITE + "404.html", robots="noindex,follow")}
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+{header(home=False)}
+<main id="main">
+  <section class="notfound" aria-labelledby="nf-title">
+    <div class="container">
+      <p class="eyebrow">Error 404</p>
+      <h1 id="nf-title">Page not found</h1>
+      <p class="lede">That page doesn’t exist or may have moved. You can head back to the homepage, or email me if you were looking for something specific.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/">Back to the homepage</a>
+        <a class="btn btn-secondary" href="{MAILTO}">Email Danny</a>
+      </div>
+    </div>
+  </section>
+</main>
+{footer()}
+</body>
+</html>
+'''
+
+def minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = re.sub(r":\s+", ":", css)
+    css = css.replace(";}", "}")
+    return css.strip() + "\n"
+
+def build_misc():
+    (OUT / "assets/css").mkdir(parents=True, exist_ok=True)
+    (OUT / "assets/css/style.css").write_text(minify_css((SRC / "style.src.css").read_text()), encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+    (OUT / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{SITE}</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+''')
+    lines = ["# Danny Gong", "",
+             "> Web developer and AI specialist in Austin, Texas, since 2025. Builds custom, fast, SEO-ready websites for businesses. Also an ASL interpreter (owner of New Media Interpreting LLC), Texas realtor, and YouTube creator.", "",
+             "## Contact", f"- Email: {EMAIL}", f"- LinkedIn: {LINKEDIN}", "",
+             "## Service", "- Websites for businesses: custom design and build on Cloudflare Pages and Workers, fast pages, SEO, lead capture, multilingual sites, and AI-assisted workflows with human approval.", "",
+             "## Work (built for clients and portfolio projects)"]
+    for p in PROJECTS:
+        lines.append(f"- [{p['title']}]({p['url']}): {p['desc']}")
+    lines += ["", "## Channels"]
+    for y in YOUTUBE:
+        lines.append(f"- [{y['handle']}]({y['url']}): {y['desc']}")
+    lines += ["", "## Elsewhere", f"- New Media Interpreting: {NMI_URL}"]
+    lines += [f"- {s[2]}: {s[3]}" for s in SOCIALS if s[0] in ("x", "tiktok", "facebook", "instagram", "linkedin")]
+    (OUT / "llms.txt").write_text("\n".join(lines) + "\n")
+    (OUT / "_headers").write_text("""/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/*
+  Cache-Control: public, max-age=604800
+
+/assets/css/*
+  Cache-Control: public, max-age=86400
+""")
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "index.html").write_text(build_index(), encoding="utf-8")
+    (OUT / "404.html").write_text(build_404(), encoding="utf-8")
+    build_misc()
+    print("updated index.html, 404.html, assets/css/style.css, _headers, robots.txt, sitemap.xml, llms.txt")
+
+if __name__ == "__main__":
+    main()

@@ -57,7 +57,7 @@ PROOF_CARDS = [
         outcome="A complete guide buyers can read in their own language.",
         built="Community, new-construction and FAQ pages for Ewa Beach and East Kapolei.",
         proof="151 pages across 7 languages.",
-        url="https://hoopilihomesforsale.com", topic="Project: Hoʻopili Homes",
+        url="https://hoopilihomesforsale.com", topic="Project: Hoʻopili Homes", phone_crop=True,
         alt="Homepage of Hoʻopili Homes for Sale: a family at a community pool behind the headline about new homes in Ewa Beach and Kapolei.",
     ),
     dict(
@@ -89,7 +89,6 @@ PROCESS_STEPS = [
     ("Live", "Published on your domain."),
     ("Monitored", "I watch it after launch."),
 ]
-SERVICES_CTA_TITLE = "Need a website for your business?"
 SERVICES_CTA_TEXT = "Tell me what you do and who you want to reach. I'll reply by email."
 SERVICES_CTA_BUTTON = "Start a project"
 

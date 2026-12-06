@@ -53,7 +53,6 @@ def header(home=False):
     <nav class="nav" aria-label="Primary">
       <ul class="nav-list">
         <li><a href="{p}#services">Services</a></li>
-        <li><a href="{p}#work">Work</a></li>
         <li><a href="{p}#ai">AI</a></li>
         <li><a href="{p}#youtube">YouTube</a></li>
         <li><a href="{p}#about">About</a></li>
@@ -145,7 +144,7 @@ def proof_text(t):
 def proof_card(p):
     return f'''
         <article class="proof">
-          <figure class="proof-media"><img src="/assets/img/{p["slug"]}-1100.webp" srcset="/assets/img/{p["slug"]}-640.webp 640w, /assets/img/{p["slug"]}-1100.webp 1100w" sizes="(min-width: 860px) 44vw, calc(100vw - 32px)" width="1100" height="688" alt="{esc(p["alt"])}" loading="lazy" decoding="async"></figure>
+          <figure class="proof-media"><picture>{"<source media=\"(max-width: 759px)\" srcset=\"/assets/img/" + p["slug"] + "-phone.webp\" type=\"image/webp\">" if p.get("phone_crop") else ""}<img src="/assets/img/{p["slug"]}-1100.webp" srcset="/assets/img/{p["slug"]}-640.webp 640w, /assets/img/{p["slug"]}-1100.webp 1100w" sizes="(min-width: 760px) 44vw, calc(100vw - 32px)" width="1100" height="688" alt="{esc(p["alt"])}" loading="lazy" decoding="async"></picture></figure>
           <div class="proof-body">
             <div class="proof-head"><h3>{esc(p["title"])}</h3><p class="proof-kicker">{esc(p["client"])}</p></div>
             <p class="proof-outcome">{tq(p["outcome"])}</p>
@@ -232,8 +231,6 @@ def build_index():
           <div><dt>{tq(q)}</dt><dd>{tq(a)}</dd></div>''' for q, a in COMMON_QUESTIONS)
     steps = "".join(f'''
           <li><span class="step-num">{i:02d}</span><h3>{esc(title)}</h3><p>{esc(line)}</p></li>''' for i, (title, line) in enumerate(PROCESS_STEPS, 1))
-    projects = "".join(project(p, i) for i, p in enumerate(PROJECTS))
-    ups = "".join(upcoming(u) for u in UPCOMING)
     tiles = "".join(f'''
         <li class="tile"><p class="num">{i:02d}</p><h3>{esc(t)}</h3><p>{esc(d)}</p></li>''' for i, (t, d) in enumerate(AI_TILES, 1))
     yts = ""
@@ -269,7 +266,7 @@ def build_index():
         <h1 id="hero-title">Danny Gong</h1>
         <p class="lede">Web developer and AI specialist since 2025. I build custom websites for businesses. I also interpret in ASL, work in real estate, and create on YouTube.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#work">View work</a>
+          <a class="btn btn-primary" href="#services">View work</a>
           <a class="btn btn-secondary" href="#contact" data-topic="General inquiry">Contact</a>
           <a class="btn btn-text" href="{LINKEDIN}" {EXT}>LinkedIn {ARROW_UR}{NEWTAB}</a>
         </div>
@@ -307,7 +304,6 @@ def build_index():
       </ol>
       <div class="cta-band">
         <div>
-          <h3>{esc(SERVICES_CTA_TITLE)}</h3>
           <p>{tq(SERVICES_CTA_TEXT)}</p>
         </div>
         <a class="btn btn-light" href="#contact" data-topic="Website for my business">{esc(SERVICES_CTA_BUTTON)}</a>
@@ -315,20 +311,6 @@ def build_index():
     </div>
   </section>
 
-  <section id="work" class="band" aria-labelledby="work-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker">Portfolio</p>
-        <h2 id="work-title">Featured work</h2>
-        <p class="lead">Client and portfolio websites I’ve built. Each one opens the live site in a new tab.</p>
-      </div>
-      <div class="projects">{projects}
-      </div>
-      <h3 class="upcoming-title">On the way</h3>
-      <div class="upcoming">{ups}
-      </div>
-    </div>
-  </section>
 
   <section id="ai" aria-labelledby="ai-title">
     <div class="container">

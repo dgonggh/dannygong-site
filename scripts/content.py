@@ -37,13 +37,62 @@ SAME_AS = [s[3] for s in SOCIALS]
 
 CAPABILITIES = ["Custom builds", "Cloudflare Pages and Workers", "SEO built in", "Lead capture", "Multilingual", "AI-assisted workflows"]
 
-FEATURES = [
-    ("layout", "Custom design and build", "Designed around your business, not a template theme, and hosted on Cloudflare Pages and Workers."),
-    ("zap", "Fast by default", "Lean pages and performance-focused rebuilds. One rebuild came in about 75% lighter, with sub-1-second loads on 4G."),
-    ("search", "SEO built in", "Sitemaps, Search Console, Analytics, llms.txt, and FAQ schema set up from the start."),
-    ("mail", "Lead capture", "Inquiry forms that deliver straight to your email, including prefilled inquiry forms, plus swipeable photo galleries."),
-    ("globe", "Multilingual", "Sites in more than one language, including a 7-language build, backed by a real estate glossary."),
-    ("sparkle", "AI-powered workflows", "AI assistants help build, monitor, and maintain the site, with your approval before anything is deployed, spent, or sent."),
+# Services proof cards. Keep copy in sync with verified facts only (see comments).
+SERVICES_INTRO = (
+    "I design and build custom sites for clients, not template themes. "
+    "Here are four that are live now, with one result from each."
+)
+PROOF_CARDS = [
+    dict(
+        slug="gracefulpark",
+        title="Graceful World Realty",
+        client="Queens and NYC brokerage",
+        built="A full rebuild of the brokerage website, with an agents page, and redirects from the old gracefulpark.com address.",
+        result="The FAQ is live in 6 languages.",
+        url="https://gracefulworldrealty.com",
+        domain="gracefulworldrealty.com",
+        topic="Project: Graceful World Realty",
+        alt="Homepage of Graceful World Realty: a New York skyline banner above the headline Graceful World Realty and buttons to browse listings.",
+    ),
+    dict(
+        slug="hoopili",
+        title="Hoʻopili Homes",
+        client="New-home community guide, Oʻahu",
+        built="A site for Hoʻopili in Ewa Beach and East Kapolei, including a new-construction FAQ in 7 languages.",
+        result="The live sitemap lists 151 pages.",
+        url="https://hoopilihomesforsale.com",
+        domain="hoopilihomesforsale.com",
+        topic="Project: Hoʻopili Homes",
+        alt="Homepage of Hoʻopili Homes for Sale: a family at a community pool behind the headline about new homes in Ewa Beach and Kapolei.",
+    ),
+    dict(
+        slug="koaridge",
+        title="Koa Ridge Home",
+        client="New-home community guide, Central Oʻahu",
+        built="A community site with neighborhood, living-here, and buying sections, plus an inquiry form.",
+        result="The home page is about 1.6 s on mobile.",
+        url="https://koaridgehome.com",
+        domain="koaridgehome.com",
+        topic="Project: Koa Ridge Home",
+        alt="Homepage of Koa Ridge Home: an aerial photo of the Koa Ridge community above the headline about homes for sale in Central Oʻahu.",
+    ),
+    dict(
+        slug="kakaako",
+        title="Kakaʻako Condo Guide",
+        client="Honolulu condo guide",
+        built="A multilingual guide to Kakaʻako and Ward Village, with inquiry forms that already know which building you were viewing, and swipeable photo galleries.",
+        result="The site is live in 6 languages.",
+        url="https://kakaakocondoguide.com",
+        domain="kakaakocondoguide.com",
+        topic="Project: Kakaʻako Condo Guide",
+        alt="Homepage of Kakaʻako Condo Guide: a search bar above an interactive map of Ward Village developments.",
+    ),
+]
+PROCESS_STEPS = [
+    ("Preview", "You get a private link to review first."),
+    ("Your approval", "Nothing goes live until you say yes."),
+    ("Live", "The site is published on your domain."),
+    ("Monitored", "I keep an eye on it after launch."),
 ]
 
 # Live projects. url=None => no link. `client` None => generic real estate client wording.
@@ -63,7 +112,7 @@ PROJECTS = [
     dict(slug="kakaakoexpert", title="Kakaʻako Expert", url="https://kakaakoexpert.com", domain="kakaakoexpert.com",
          built_for="Cannie Chum and Noa Hussey, Hawaiʻi real estate", kind="Condo and news site",
          desc="A condo and news site for Kakaʻako and Ward Village, rebuilt to be much lighter and faster.",
-         features=["About 75% lighter pages after the rebuild", "Under 1-second loads on 4G", "Building pages, market updates, and news", "Language switcher and inquiry form"],
+         features=["Rebuilt to be lighter and faster", "Building pages, market updates, and news", "Language switcher and inquiry form"],
          tags=["Performance", "Condo + news", "SEO"],
          alt="Homepage of Kakaʻako Expert: three bright lifestyle images across the top of the page."),
     dict(slug="waiakoa", title="Waiakoa Condo", url="https://waiakoacondo.com", domain="waiakoacondo.com",

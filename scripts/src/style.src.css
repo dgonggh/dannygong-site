@@ -116,13 +116,23 @@ h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.06; letter-spacing: -0.
 .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
 h3 { color: var(--ink); letter-spacing: -0.025em; }
 
-/* Services */
-.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
-.feature .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--chip); color: var(--ink); margin-bottom: 18px; }
-.feature .ico svg { width: 22px; height: 22px; }
-.feature h3 { font-size: 19px; margin-bottom: 8px; font-weight: 600; }
-.feature p { font-size: 15.5px; color: var(--muted); }
+/* Services: project proof cards and process strip */
+.proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.proof { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.proof-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--chip); }
+.proof-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.proof-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.proof-kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
+.proof-body h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
+.proof-built { font-size: 15px; color: var(--muted); }
+.proof-result { font-size: 15px; color: var(--ink); font-weight: 550; }
+.proof-result .mini-label { display: block; margin-top: 4px; margin-bottom: 2px; color: var(--soft); }
+.proof-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+.process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; margin: 22px 0 8px; padding: 18px 4px 6px; }
+.process li { min-width: 0; }
+.process .step-num { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); font-weight: 600; margin-bottom: 6px; }
+.process h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.process p { font-size: 14px; color: var(--muted); line-height: 1.5; letter-spacing: 0; }
 .cta-band {
   margin-top: 16px; background: var(--ink); color: #f5f4f0; border-radius: 24px; padding: clamp(24px, 4vw, 36px) clamp(24px, 4vw, 44px);
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
@@ -255,7 +265,8 @@ h3 { color: var(--ink); letter-spacing: -0.025em; }
 
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; align-items: start; }
-  .feature-grid, .tile-grid, .upcoming { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof-grid, .tile-grid, .upcoming { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .yt-grid { grid-template-columns: 1fr 1fr; }
   .yt-grid .yt-card:first-child { grid-column: 1 / -1; }
   .about-grid { grid-template-columns: 1fr; }
@@ -281,7 +292,8 @@ h3 { color: var(--ink); letter-spacing: -0.025em; }
   .form-grid { grid-template-columns: 1fr; }
   .contact-panel { border-radius: 22px; }
   .container { width: min(var(--max), calc(100% - 32px)); }
-  .feature-grid, .tile-grid, .upcoming, .yt-grid { grid-template-columns: 1fr; }
+  .proof-grid, .tile-grid, .upcoming, .yt-grid { grid-template-columns: 1fr; }
+  .process { grid-template-columns: 1fr 1fr; }
   .site-footer .socials { justify-content: flex-start; }
   .cta-row .btn { flex: 0 0 auto; }
 }
@@ -294,7 +306,8 @@ h3 { color: var(--ink); letter-spacing: -0.025em; }
   .site-header, .skip-link, .socials, .cta-band, .cta-row, .capabilities { display: none !important; }
   body { background: #fff; font-size: 11pt; }
   section { padding: 18pt 0; break-inside: avoid-page; }
-  .project, .feature, .tile, .role, .yt-card, .nmi { box-shadow: none; transform: none; border-color: #bbb; break-inside: avoid; }
+  .project, .proof, .tile, .role, .yt-card, .nmi { box-shadow: none; transform: none; border-color: #bbb; break-inside: avoid; }
+  .proof-actions, .process { display: none !important; }
   .contact-panel { background: #fff; color: #000; border: 1px solid #000; }
   .contact-panel h2, .contact-panel .lead, .contact-panel .kicker, .contact-note { color: #000; }
   .contact-form, .project-ask { display: none !important; }

@@ -129,6 +129,22 @@ def project(p, idx):
         </div>
       </article>'''
 
+def proof_card(p):
+    return f'''
+        <article class="proof">
+          <figure class="proof-media"><img src="/assets/img/{p["slug"]}-1100.webp" srcset="/assets/img/{p["slug"]}-640.webp 640w, /assets/img/{p["slug"]}-1100.webp 1100w" sizes="(min-width: 621px) 44vw, calc(100vw - 32px)" width="1100" height="688" alt="{esc(p["alt"])}" loading="lazy" decoding="async"></figure>
+          <div class="proof-body">
+            <p class="proof-kicker">{esc(p["client"])}</p>
+            <h3>{esc(p["title"])}</h3>
+            <p class="proof-built">{esc(p["built"])}</p>
+            <p class="proof-result"><span class="mini-label">Result</span> {esc(p["result"])}</p>
+            <div class="proof-actions">
+              <a class="btn btn-primary btn-sm" href="{p["url"]}" {EXT}>Live site {ARROW_UR}{NEWTAB}</a>
+              <a class="btn btn-secondary btn-sm" href="#contact" data-topic="{esc(p["topic"], quote=True)}">Ask about this</a>
+            </div>
+          </div>
+        </article>'''
+
 def upcoming(u):
     bf = f'<p class="project-kicker">Built for {esc(u["built_for"])}</p>' if u["built_for"] else '<p class="project-kicker">Portfolio project</p>'
     return f'''
@@ -198,8 +214,9 @@ def head(title, desc, canonical, robots="index,follow,max-image-preview:large", 
 {extra}</head>'''
 
 def build_index():
-    feats = "".join(f'''
-        <li class="feature"><span class="ico">{FEAT_ICONS[k]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>''' for k, t, d in FEATURES)
+    proofs = "".join(proof_card(p) for p in PROOF_CARDS)
+    steps = "".join(f'''
+          <li><span class="step-num">{i:02d}</span><h3>{esc(title)}</h3><p>{esc(line)}</p></li>''' for i, (title, line) in enumerate(PROCESS_STEPS, 1))
     projects = "".join(project(p, i) for i, p in enumerate(PROJECTS))
     ups = "".join(upcoming(u) for u in UPCOMING)
     tiles = "".join(f'''
@@ -261,10 +278,13 @@ def build_index():
       <div class="section-head">
         <p class="kicker">Services</p>
         <h2 id="services-title">Websites for businesses</h2>
-        <p class="lead">I design and build custom sites for clients, not template themes. The work is meant to load quickly, show up in search, and turn visitors into inquiries.</p>
+        <p class="lead">{esc(SERVICES_INTRO)}</p>
       </div>
-      <ul class="feature-grid">{feats}
-      </ul>
+      <div class="proof-grid">{proofs}
+      </div>
+      <ol class="process" aria-label="How a project runs">
+        {steps}
+      </ol>
       <div class="cta-band">
         <div>
           <h3>Need a website for your business?</h3>

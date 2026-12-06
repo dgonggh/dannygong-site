@@ -18,6 +18,7 @@
 - [Koa Ridge Home](https://koaridgehome.com): A community guide to Koa Ridge in Central Oʻahu, near Waipio.
 - [Honolulu Home Build](https://honoluluhomebuild.com): A website for a Honolulu home-renovation business, built around free estimate requests.
 - [Woof Meow Buddy](https://woofmeowbuddy.com): A website for Woof Meow Buddy, a luxury pet-care concierge in Austin.
+- [Triforce Auto Repair](https://triforceautorepair.com): A bilingual site for Triforce Auto Repair in Flushing, Queens, covering repair, PPF, tint and detail.
 
 ## Channels
 - [@DeafJapanTV](https://www.youtube.com/@DeafJapanTV): Explainers on Japanese Sign Language, American Sign Language, Japanese, and English.

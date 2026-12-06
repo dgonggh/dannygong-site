@@ -100,6 +100,9 @@ MORE_PROJECTS = [
     dict(title="Woof Meow Buddy",
          url="https://www.woofmeowbuddy.com",
          line="Luxury pet care in Austin."),
+    dict(title="Triforce Auto Repair",
+         url="https://triforceautorepair.com",
+         line="Auto repair, PPF, tint and detail in Flushing, Queens."),
     dict(title="Levi Handyman",
          url=None,
          line="A handyman site for Austin."),
@@ -164,6 +167,12 @@ PROJECTS = [
          features=["Request-care inquiry path", "Services, how-it-works, and trust and safety pages", "Photo gallery and FAQ"],
          tags=["Lead capture", "Austin", "Brand design"],
          alt="Homepage of Woof Meow Buddy: a pet carer petting a golden retriever beside a headline about professional care for your companion."),
+    dict(slug="triforce", title="Triforce Auto Repair", url="https://triforceautorepair.com", domain="triforceautorepair.com",
+         built_for="Triforce Auto Repair", kind="Auto shop website",
+         desc="A bilingual site for Triforce Auto Repair in Flushing, Queens, covering repair, PPF, tint and detail.",
+         features=["English and Chinese", "Repair and detail quote paths", "Shop address, hours, and FAQ"],
+         tags=["Lead capture", "Multilingual", "Local business"],
+         alt="Homepage of Triforce Auto Repair: a Flushing, Queens auto shop offering repair, PPF, tint and detail."),
 ]
 
 UPCOMING = [

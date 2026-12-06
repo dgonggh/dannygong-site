@@ -6,17 +6,20 @@ The page covers custom websites for businesses, featured client work, how AI is 
 
 ## Stack
 
-- Static HTML and CSS. There is no client-side JavaScript and no frontend framework.
+- Static HTML and CSS, plus one small script (`assets/js/contact.js`) for the contact form. No frontend framework.
 - Hosted on [Cloudflare Pages](https://pages.cloudflare.com/). DNS for `dannygong.com` is on Cloudflare.
-- Security and cache headers are set in `_headers`, including a strict Content-Security-Policy that disallows scripts and inline styles.
+- Security and cache headers are set in `_headers`, including a strict Content-Security-Policy that allows only this site's own scripts and Cloudflare Turnstile.
 - Fonts are self-hosted (Inter Tight and Newsreader, both SIL Open Font License). Portfolio screenshots are WebP at 640w and 1100w.
-- Contact is a `mailto:` link only. This site has no form and no analytics.
+- Contact is a short form protected by Cloudflare Turnstile. No email address is published on the page or in this repository. There are no analytics.
+- `functions/api/lead.js` checks Turnstile, a honeypot, and rate limits, saves each lead to Cloudflare D1, and emails it through a small mailer Worker (`mailer/`) using Cloudflare Email Sending.
+- `functions/admin/leads.js` is a password-protected lead list (Basic Auth, rate-limited, never indexed).
+- Secrets (Turnstile secret, admin password, recipient address) live only in Cloudflare, never in this repo.
 
 ## How it was built
 
 The site was built with an AI-assisted workflow. Page copy and project data live in a Python module; a build script turns that content and a source stylesheet into the HTML, CSS, and SEO files in the repository root.
 
-Those generated files are the deployable site. You do not need to run the script to preview or deploy it.
+The generated files are the deployable site. The contact form needs the Functions and bindings described above. `scripts/build_worker.sh` bundles `functions/` into `_worker.js` for a Direct Upload deploy, and `migrations/0001_init.sql` creates the D1 tables.
 
 ## Project structure
 
@@ -30,8 +33,12 @@ Those generated files are the deployable site. You do not need to run the script
 ├── llms.txt                # Brief machine-readable summary of the site
 ├── assets/
 │   ├── css/style.css
+│   ├── js/contact.js
 │   ├── fonts/
 │   └── img/                # Portfolio screenshots and the Open Graph image
+├── functions/              # Pages Functions: api/lead.js, admin/leads.js, _lib/common.js
+├── mailer/                 # Lead email Worker (template and sender)
+├── migrations/             # D1 schema
 ├── scripts/
 │   ├── build_site.py       # Generates the HTML, CSS, and SEO files
 │   ├── content.py          # Page copy and project data

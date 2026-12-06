@@ -1,9 +1,19 @@
 """Single source of truth for site content. Facts only; unknowns stay out or are flagged."""
 
 SITE = "https://dannygong.com/"
-EMAIL = "dannygong@dannygong.com"
-MAILTO = f"mailto:{EMAIL}"
-MAILTO_WORK = f"mailto:{EMAIL}?subject=Website%20inquiry"
+# The contact address is never published. Leads go through /api/lead and the address lives only in a Worker secret.
+TURNSTILE_SITEKEY = "0x4AAAAAAGiBv-8ID_hARZ_8"
+PRIVACY_LINE = "Your info is only used to reply to you and is never sold."
+SUCCESS_TEXT = "Thanks, I'll reply soon."
+# Contact form fields: (name, label, type, required, max length, autocomplete). Keep in sync with functions/_lib/lead_fields.js.
+FORM_FIELDS = [
+    ("name", "Name", "text", True, 100, "name"),
+    ("email", "Email", "email", True, 120, "email"),
+    ("phone", "Phone (optional)", "tel", False, 40, "tel"),
+    ("website", "Business website (optional)", "url", False, 200, "url"),
+    ("message", "Message (optional)", "textarea", False, 1000, ""),
+]
+DEFAULT_TOPIC = "General inquiry"
 NMI_URL = "https://www.newmediainterpreting.com/"
 LINKEDIN = "https://www.linkedin.com/in/danny-gong"
 
@@ -129,12 +139,12 @@ SKILL_CHIPS = ["ASL", "JSL", "International Sign", "English", "Cloudflare", "SEO
 TIMELINE = [
     ("Now", "Austin, Texas",
      "Web developer and AI specialist, since 2025, building websites for businesses. Realtor, agent recruiter for Graceful World Realty, owner of New Media Interpreting LLC, and freelance ASL interpreter. Airbnb host in Austin and Round Rock. Attending the Austin Career Institute Electrical Program (through 2027)."),
-    ("2015 – 2021", "Hawaiʻi",
+    ("2015 to 2021", "Hawaiʻi",
      "Freelance ASL interpreting, including video relay (Stratus VRI), medical, and electrical-installation settings. Became a licensed Hawaiʻi real estate agent in 2016. Created @alohalifenow6305 about local businesses, real estate, and places in Hawaiʻi."),
-    ("2006 – 2014", "Japan and international work",
-     "Founded and taught ASL at DeafJapan in Osaka (2006–2013). ASL professor at Nagoya University of Foreign Studies (2008–2013). English advisor at GIZA Music in Osaka (2005–2011). Interpreted and coordinated trainings and Deaf events across Asia, including JICA trainings in Tokyo and events in Hong Kong, Macau, Nara, and Mie."),
-    ("2002 – 2006", "New York City",
+    ("2006 to 2014", "Japan and international work",
+     "Founded and taught ASL at DeafJapan in Osaka (2006 to 2013). ASL professor at Nagoya University of Foreign Studies (2008 to 2013). English advisor at GIZA Music in Osaka (2005 to 2011). Interpreted and coordinated trainings and Deaf events across Asia, including JICA trainings in Tokyo and events in Hong Kong, Macau, Nara, and Mie."),
+    ("2002 to 2006", "New York City",
      "Freelance ASL interpreting in high schools, at Fedcap, and in hospitals."),
-    ("1998 – 2004", "Education",
-     "BFA in Dramatic Writing, SUNY Purchase (1998–2002). Interpreter Education, LaGuardia Community College (2002–2004)."),
+    ("1998 to 2004", "Education",
+     "BFA in Dramatic Writing, SUNY Purchase (1998 to 2002). Interpreter Education, LaGuardia Community College (2002 to 2004)."),
 ]

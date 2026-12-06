@@ -60,7 +60,7 @@ def header(home=False):
         <li><a href="{p}#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="{MAILTO_WORK}">Work with me</a>
+    <a class="btn btn-primary btn-sm header-cta" href="{p}#contact" data-topic="Website for my business">Work with me</a>
   </div>
 </header>'''
 
@@ -74,6 +74,39 @@ def footer():
     {socials()}
   </div>
 </footer>'''
+
+def contact_form():
+    rows = {}
+    for name, label, typ, req, mx, ac in FORM_FIELDS:
+        rq = ' required aria-required="true"' if req else ""
+        acx = f' autocomplete="{ac}"' if ac else ""
+        if typ == "textarea":
+            ctl = f'<textarea id="f-{name}" name="{name}" rows="3" maxlength="{mx}"{rq}></textarea>'
+        else:
+            extra = ' inputmode="tel"' if typ == "tel" else (' placeholder="https://"' if typ == "url" else "")
+            ctl = f'<input id="f-{name}" name="{name}" type="{typ}" maxlength="{mx}"{rq}{acx}{extra}>'
+        rows[name] = f'<div class="field f-{name}"><label for="f-{name}">{esc(label)}</label>{ctl}</div>'
+    return f'''<form id="contact-form" class="contact-form" method="post" action="/api/lead" novalidate>
+          <div class="form-grid">
+            {rows["name"]}
+            {rows["email"]}
+            {rows["phone"]}
+            {rows["website"]}
+            {rows["message"]}
+          </div>
+          <input type="hidden" id="f-topic" name="topic" value="{esc(DEFAULT_TOPIC)}">
+          <p class="topic-line" id="topic-line" hidden>Topic: <span id="topic-text"></span></p>
+          <div class="hp" aria-hidden="true"><label for="f-company">Company (leave empty)</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-action="lead" data-theme="light" data-size="flexible" data-appearance="interaction-only"></div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="contact-submit">Send message</button>
+            <p class="privacy">{esc(PRIVACY_LINE)}</p>
+          </div>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite" tabindex="-1"></p>
+          <noscript><p class="form-status is-error">Please turn on JavaScript to send a message.</p></noscript>
+        </form>
+        <script src="/assets/js/contact.js" defer></script>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'''
 
 def project(p, idx):
     pid = f"project-{p['slug']}"
@@ -89,7 +122,10 @@ def project(p, idx):
           <p class="mini-label">Key features</p>
           <ul class="features">{feats}</ul>
           <ul class="tags" aria-label="Project tags">{tags}</ul>
-          <a class="project-link" href="{p["url"]}" {EXT}>Visit {esc(p["domain"])} {ARROW_UR}{NEWTAB}</a>
+          <div class="project-links">
+            <a class="project-link" href="{p["url"]}" {EXT}>Visit {esc(p["domain"])} {ARROW_UR}{NEWTAB}</a>
+            <a class="project-ask" href="#contact" data-topic="{esc("Project: " + p["title"], quote=True)}">Ask about a site like this</a>
+          </div>
         </div>
       </article>'''
 
@@ -111,7 +147,6 @@ def person_ld():
           "@type": "Person", "@id": SITE + "#person", "name": "Danny Gong", "url": SITE,
           "jobTitle": "Web Developer and AI Specialist",
           "description": "Web developer and AI specialist, since 2025, who builds custom websites for businesses. Also an ASL interpreter, Texas realtor, and YouTube creator in Austin, Texas.",
-          "email": EMAIL,
           "image": SITE + "assets/img/og-image.png",
           "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}},
           "worksFor": {"@type": "Organization", "name": "New Media Interpreting LLC", "url": NMI_URL},
@@ -200,10 +235,10 @@ def build_index():
       <div class="hero-copy">
         <p class="eyebrow">Austin, Texas</p>
         <h1 id="hero-title">Danny Gong</h1>
-        <p class="lede">Web developer and AI specialist, since 2025. I build custom websites for businesses — and I interpret in ASL, work in real estate, and create on YouTube.</p>
+        <p class="lede">Web developer and AI specialist since 2025. I build custom websites for businesses. I also interpret in ASL, work in real estate, and create on YouTube.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#work">View work</a>
-          <a class="btn btn-secondary" href="{MAILTO}">Contact</a>
+          <a class="btn btn-secondary" href="#contact" data-topic="General inquiry">Contact</a>
           <a class="btn btn-text" href="{LINKEDIN}" {EXT}>LinkedIn {ARROW_UR}{NEWTAB}</a>
         </div>
         {socials()}
@@ -226,16 +261,16 @@ def build_index():
       <div class="section-head">
         <p class="kicker">Services</p>
         <h2 id="services-title">Websites for businesses</h2>
-        <p class="lead">I design and build custom sites for clients — not template themes. The work is meant to load quickly, show up in search, and turn visitors into inquiries.</p>
+        <p class="lead">I design and build custom sites for clients, not template themes. The work is meant to load quickly, show up in search, and turn visitors into inquiries.</p>
       </div>
       <ul class="feature-grid">{feats}
       </ul>
       <div class="cta-band">
         <div>
           <h3>Need a website for your business?</h3>
-          <p>Tell me what you do and who you want to reach. I’ll reply by email.</p>
+          <p>Tell me what you do and who you want to reach. I’ll reply soon.</p>
         </div>
-        <a class="btn btn-light" href="{MAILTO_WORK}">Work with me</a>
+        <a class="btn btn-light" href="#contact" data-topic="Website for my business">Work with me</a>
       </div>
     </div>
   </section>
@@ -316,15 +351,16 @@ def build_index():
   <section id="contact" aria-labelledby="contact-title">
     <div class="container">
       <div class="contact-panel">
-        <p class="kicker">Contact</p>
-        <h2 id="contact-title">Work with me</h2>
-        <p class="lead">If you need a website for your business, or you want to talk about interpreting, real estate, or a collaboration, send me an email.</p>
-        <a class="contact-email" href="{MAILTO}">{EMAIL}</a>
-        <div class="cta-row">
-          <a class="btn btn-light" href="{MAILTO_WORK}">Email about a website</a>
-          <a class="btn btn-outline-light" href="{LINKEDIN}" {EXT}>LinkedIn {ARROW_UR}{NEWTAB}</a>
+        <div class="contact-intro">
+          <p class="kicker">Contact</p>
+          <h2 id="contact-title">Work with me</h2>
+          <p class="lead">Need a website for your business, or want to talk about interpreting, real estate, or a collaboration? Send a short note and I’ll reply soon.</p>
+          <div class="cta-row">
+            <a class="btn btn-outline-light" href="{LINKEDIN}" {EXT}>LinkedIn {ARROW_UR}{NEWTAB}</a>
+          </div>
+          <p class="contact-note">Based in Austin, Texas.</p>
         </div>
-        <p class="contact-note">Based in Austin, Texas.</p>
+        {contact_form()}
       </div>
     </div>
   </section>
@@ -347,10 +383,10 @@ def build_404():
     <div class="container">
       <p class="eyebrow">Error 404</p>
       <h1 id="nf-title">Page not found</h1>
-      <p class="lede">That page doesn’t exist or may have moved. You can head back to the homepage, or email me if you were looking for something specific.</p>
+      <p class="lede">That page doesn’t exist or may have moved. You can head back to the homepage, or send me a note if you were looking for something specific.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/">Back to the homepage</a>
-        <a class="btn btn-secondary" href="{MAILTO}">Email Danny</a>
+        <a class="btn btn-secondary" href="/#contact">Contact Danny</a>
       </div>
     </div>
   </section>
@@ -384,7 +420,7 @@ def build_misc():
 ''')
     lines = ["# Danny Gong", "",
              "> Web developer and AI specialist in Austin, Texas, since 2025. Builds custom, fast, SEO-ready websites for businesses. Also an ASL interpreter (owner of New Media Interpreting LLC), Texas realtor, and YouTube creator.", "",
-             "## Contact", f"- Email: {EMAIL}", f"- LinkedIn: {LINKEDIN}", "",
+             "## Contact", "- Contact form: " + SITE + "#contact", f"- LinkedIn: {LINKEDIN}", "",
              "## Service", "- Websites for businesses: custom design and build on Cloudflare Pages and Workers, fast pages, SEO, lead capture, multilingual sites, and AI-assisted workflows with human approval.", "",
              "## Work (built for clients and portfolio projects)"]
     for p in PROJECTS:
@@ -400,7 +436,7 @@ def build_misc():
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable

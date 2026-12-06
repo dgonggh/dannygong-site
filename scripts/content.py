@@ -37,63 +37,61 @@ SAME_AS = [s[3] for s in SOCIALS]
 
 CAPABILITIES = ["Custom builds", "Cloudflare Pages and Workers", "SEO built in", "Lead capture", "Multilingual", "AI-assisted workflows"]
 
-# Services proof cards. Keep copy in sync with verified facts only (see comments).
+# Services section copy. Approved by Danny. Every number here was checked against the live sites on Dec 5, 2026.
+SERVICES_HEADLINE = "Websites that bring in inquiries"
 SERVICES_INTRO = (
-    "I design and build custom sites for clients, not template themes. "
-    "Here are four that are live now, with one result from each."
+    "I design and build custom sites for small businesses. "
+    "Here are four that are live now, each with one result you can check."
 )
 PROOF_CARDS = [
     dict(
-        slug="gracefulpark",
-        title="Graceful World Realty",
-        client="Queens and NYC brokerage",
-        built="A full rebuild of the brokerage website, with an agents page, and redirects from the old gracefulpark.com address.",
-        result="The FAQ is live in 6 languages.",
-        url="https://gracefulworldrealty.com",
-        domain="gracefulworldrealty.com",
-        topic="Project: Graceful World Realty",
+        slug="gracefulpark", title="Graceful World Realty", client="NYC brokerage",
+        outcome="One site for clients who speak different languages.",
+        built="A full rebuild with an agents page, and the old gracefulpark.com address forwards to the new site.",
+        proof="FAQ live in 6 languages.",
+        url="https://gracefulworldrealty.com", topic="Project: Graceful World Realty",
         alt="Homepage of Graceful World Realty: a New York skyline banner above the headline Graceful World Realty and buttons to browse listings.",
     ),
     dict(
-        slug="hoopili",
-        title="Hoʻopili Homes",
-        client="New-home community guide, Oʻahu",
-        built="A site for Hoʻopili in Ewa Beach and East Kapolei, including a new-construction FAQ in 7 languages.",
-        result="The live sitemap lists 151 pages.",
-        url="https://hoopilihomesforsale.com",
-        domain="hoopilihomesforsale.com",
-        topic="Project: Hoʻopili Homes",
+        slug="hoopili", title="Hoʻopili Homes", client="New-home guide, Oʻahu",
+        outcome="A complete guide buyers can read in their own language.",
+        built="Community, new-construction and FAQ pages for Ewa Beach and East Kapolei.",
+        proof="151 pages across 7 languages.",
+        url="https://hoopilihomesforsale.com", topic="Project: Hoʻopili Homes",
         alt="Homepage of Hoʻopili Homes for Sale: a family at a community pool behind the headline about new homes in Ewa Beach and Kapolei.",
     ),
     dict(
-        slug="koaridge",
-        title="Koa Ridge Home",
-        client="New-home community guide, Central Oʻahu",
-        built="A community site with neighborhood, living-here, and buying sections, plus an inquiry form.",
-        result="The home page is about 1.6 s on mobile.",
-        url="https://koaridgehome.com",
-        domain="koaridgehome.com",
-        topic="Project: Koa Ridge Home",
+        slug="koaridge", title="Koa Ridge Home", client="New-home guide, Central Oʻahu",
+        outcome="Fast on a phone.",
+        built="Neighborhood, living-here and buying sections with an inquiry form.",
+        proof="Home page loads in about 1.6 seconds on mobile (lab test, Dec 5, 2026).",
+        url="https://koaridgehome.com", topic="Project: Koa Ridge Home",
         alt="Homepage of Koa Ridge Home: an aerial photo of the Koa Ridge community above the headline about homes for sale in Central Oʻahu.",
     ),
     dict(
-        slug="kakaako",
-        title="Kakaʻako Condo Guide",
-        client="Honolulu condo guide",
-        built="A multilingual guide to Kakaʻako and Ward Village, with inquiry forms that already know which building you were viewing, and swipeable photo galleries.",
-        result="The site is live in 6 languages.",
-        url="https://kakaakocondoguide.com",
-        domain="kakaakocondoguide.com",
-        topic="Project: Kakaʻako Condo Guide",
+        slug="kakaako", title="Kakaʻako Condo Guide", client="Honolulu condos",
+        outcome="Inquiries that already say which building.",
+        built="Building pages with swipeable photos, and forms that fill in the building the visitor was viewing.",
+        proof="Live in 6 languages.",
+        url="https://kakaakocondoguide.com", topic="Project: Kakaʻako Condo Guide",
         alt="Homepage of Kakaʻako Condo Guide: a search bar above an interactive map of Ward Village developments.",
     ),
 ]
-PROCESS_STEPS = [
-    ("Preview", "You get a private link to review first."),
-    ("Your approval", "Nothing goes live until you say yes."),
-    ("Live", "The site is published on your domain."),
-    ("Monitored", "I keep an eye on it after launch."),
+COMMON_QUESTIONS = [
+    ("I already have a website.", "I can rebuild it and forward your old address so existing links keep working."),
+    ("I'm not technical.", "You review a private preview, and nothing goes live until you say yes."),
+    ("Who keeps it running?", "I keep an eye on it after launch and handle updates."),
+    ("What about hosting?", "Sites run on Cloudflare, which keeps them fast and hosting costs low."),
 ]
+PROCESS_STEPS = [
+    ("Preview", "A private link to review."),
+    ("Your approval", "Nothing goes live until you say yes."),
+    ("Live", "Published on your domain."),
+    ("Monitored", "I watch it after launch."),
+]
+SERVICES_CTA_TITLE = "Need a website for your business?"
+SERVICES_CTA_TEXT = "Tell me what you do and who you want to reach. I'll reply by email."
+SERVICES_CTA_BUTTON = "Start a project"
 
 # Live projects. url=None => no link. `client` None => generic real estate client wording.
 PROJECTS = [

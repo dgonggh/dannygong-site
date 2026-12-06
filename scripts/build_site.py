@@ -129,15 +129,28 @@ def project(p, idx):
         </div>
       </article>'''
 
+def tq(t):
+    """Escape text and use typographic apostrophes, matching the rest of the site."""
+    return esc(t.replace("'", "\u2019"))
+
+
+def proof_text(t):
+    """Proof line; a trailing parenthetical (the test date) is set smaller and lighter."""
+    if " (" in t and t.rstrip(".").endswith(")"):
+        head, note = t.split(" (", 1)
+        return f'<span>{tq(head)}</span><span class="proof-note">({tq(note)}</span>'
+    return f"<span>{tq(t)}</span>"
+
+
 def proof_card(p):
     return f'''
         <article class="proof">
-          <figure class="proof-media"><img src="/assets/img/{p["slug"]}-1100.webp" srcset="/assets/img/{p["slug"]}-640.webp 640w, /assets/img/{p["slug"]}-1100.webp 1100w" sizes="(min-width: 621px) 44vw, calc(100vw - 32px)" width="1100" height="688" alt="{esc(p["alt"])}" loading="lazy" decoding="async"></figure>
+          <figure class="proof-media"><img src="/assets/img/{p["slug"]}-1100.webp" srcset="/assets/img/{p["slug"]}-640.webp 640w, /assets/img/{p["slug"]}-1100.webp 1100w" sizes="(min-width: 860px) 44vw, calc(100vw - 32px)" width="1100" height="688" alt="{esc(p["alt"])}" loading="lazy" decoding="async"></figure>
           <div class="proof-body">
-            <p class="proof-kicker">{esc(p["client"])}</p>
-            <h3>{esc(p["title"])}</h3>
-            <p class="proof-built">{esc(p["built"])}</p>
-            <p class="proof-result"><span class="mini-label">Result</span> {esc(p["result"])}</p>
+            <div class="proof-head"><h3>{esc(p["title"])}</h3><p class="proof-kicker">{esc(p["client"])}</p></div>
+            <p class="proof-outcome">{tq(p["outcome"])}</p>
+            <p class="proof-built">{tq(p["built"])}</p>
+            <p class="proof-result"><span class="proof-label">Proof</span>{proof_text(p["proof"])}</p>
             <div class="proof-actions">
               <a class="btn btn-primary btn-sm" href="{p["url"]}" {EXT}>Live site {ARROW_UR}{NEWTAB}</a>
               <a class="btn btn-secondary btn-sm" href="#contact" data-topic="{esc(p["topic"], quote=True)}">Ask about this</a>
@@ -215,6 +228,8 @@ def head(title, desc, canonical, robots="index,follow,max-image-preview:large", 
 
 def build_index():
     proofs = "".join(proof_card(p) for p in PROOF_CARDS)
+    faqs = "".join(f'''
+          <div><dt>{tq(q)}</dt><dd>{tq(a)}</dd></div>''' for q, a in COMMON_QUESTIONS)
     steps = "".join(f'''
           <li><span class="step-num">{i:02d}</span><h3>{esc(title)}</h3><p>{esc(line)}</p></li>''' for i, (title, line) in enumerate(PROCESS_STEPS, 1))
     projects = "".join(project(p, i) for i, p in enumerate(PROJECTS))
@@ -277,20 +292,25 @@ def build_index():
     <div class="container">
       <div class="section-head">
         <p class="kicker">Services</p>
-        <h2 id="services-title">Websites for businesses</h2>
-        <p class="lead">{esc(SERVICES_INTRO)}</p>
+        <h2 id="services-title">{esc(SERVICES_HEADLINE)}</h2>
+        <p class="lead">{tq(SERVICES_INTRO)}</p>
       </div>
       <div class="proof-grid">{proofs}
+      </div>
+      <div class="faq">
+        <h3 class="faq-title">Common questions</h3>
+        <dl class="faq-list">{faqs}
+        </dl>
       </div>
       <ol class="process" aria-label="How a project runs">
         {steps}
       </ol>
       <div class="cta-band">
         <div>
-          <h3>Need a website for your business?</h3>
-          <p>Tell me what you do and who you want to reach. I’ll reply soon.</p>
+          <h3>{esc(SERVICES_CTA_TITLE)}</h3>
+          <p>{tq(SERVICES_CTA_TEXT)}</p>
         </div>
-        <a class="btn btn-light" href="#contact" data-topic="Website for my business">Work with me</a>
+        <a class="btn btn-light" href="#contact" data-topic="Website for my business">{esc(SERVICES_CTA_BUTTON)}</a>
       </div>
     </div>
   </section>

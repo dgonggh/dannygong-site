@@ -157,6 +157,19 @@ def proof_card(p):
           </div>
         </article>'''
 
+
+def more_project(p):
+    line = f'<p>{tq(p["line"])}</p>' if p.get("line") else ""
+    if p.get("url"):
+        name = f'<a href="{p["url"]}" {EXT}>{tq(p["title"])} {ARROW_UR}{NEWTAB}</a>'
+        status = ""
+    else:
+        name = f'<span class="more-name">{tq(p["title"])}</span>'
+        status = '<span class="more-status">Coming soon</span>'
+    return f"""
+        <li>{name}{status}{line}</li>"""
+
+
 def upcoming(u):
     bf = f'<p class="project-kicker">Built for {esc(u["built_for"])}</p>' if u["built_for"] else '<p class="project-kicker">Portfolio project</p>'
     return f'''
@@ -227,6 +240,7 @@ def head(title, desc, canonical, robots="index,follow,max-image-preview:large", 
 
 def build_index():
     proofs = "".join(proof_card(p) for p in PROOF_CARDS)
+    more = "".join(more_project(p) for p in MORE_PROJECTS)
     faqs = "".join(f'''
           <div><dt>{tq(q)}</dt><dd>{tq(a)}</dd></div>''' for q, a in COMMON_QUESTIONS)
     steps = "".join(f'''
@@ -311,6 +325,13 @@ def build_index():
     </div>
   </section>
 
+  <section id="more-projects" aria-labelledby="more-title">
+    <div class="container">
+      <h2 id="more-title" class="more-title">More projects</h2>
+      <ul class="more-list">{more}
+      </ul>
+    </div>
+  </section>
 
   <section id="ai" aria-labelledby="ai-title">
     <div class="container">

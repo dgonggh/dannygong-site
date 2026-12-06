@@ -92,6 +92,28 @@ PROCESS_STEPS = [
 SERVICES_CTA_TEXT = "Tell me what you do and who you want to reach. I'll reply by email."
 SERVICES_CTA_BUTTON = "Start a project"
 
+# Compact list under Services. Link only live public URLs verified this turn.
+MORE_PROJECTS = [
+    dict(title="Honolulu Home Build",
+         url="https://honoluluhomebuild.com",
+         line="A Honolulu renovation site with a free estimate path."),
+    dict(title="Woof Meow Buddy",
+         url="https://www.woofmeowbuddy.com",
+         line="Luxury pet care in Austin."),
+    dict(title="Levi Handyman",
+         url=None,
+         line="A handyman site for Austin."),
+    dict(title="Korea Medical Tourism Directory",
+         url=None,
+         line="A multilingual directory for care in Korea."),
+    dict(title="Miracle Max Yachts",
+         url=None,
+         line="A website for Miracle Max Yachts."),
+    dict(title="Oʻahu property management",
+         url=None,
+         line="Independent property management on Oʻahu."),
+]
+
 # Live projects. url=None => no link. `client` None => generic real estate client wording.
 PROJECTS = [
     dict(slug="gracefulpark", title="Graceful World Realty", url="https://gracefulpark.com", domain="gracefulpark.com",

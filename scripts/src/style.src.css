@@ -177,6 +177,25 @@ h3 { color: var(--ink); letter-spacing: -0.025em; }
 @media (max-width: 520px) { .cta-band .btn { width: 100%; } }
 .cta-band p { color: #f5f4f0; font-size: clamp(17px, 2.2vw, 20px); line-height: 1.4; font-weight: 550; text-wrap: pretty; max-width: 36rem; }
 
+
+/* More projects: compact list under Services */
+#more-projects { padding: 12px 0 8px; }
+.more-title { font-size: 20px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 8px; }
+.more-list { margin: 0; border-top: 1px solid var(--line-2); }
+.more-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.more-list a, .more-name { font-size: 16px; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.015em; }
+.more-list a { display: inline-flex; align-items: center; gap: 6px; }
+.more-list a:hover { color: var(--accent); }
+.more-list a .icon { width: 14px; height: 14px; }
+.more-status { display: inline-block; margin-left: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-weight: 600; vertical-align: 1px; }
+.more-list p { margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+
+@media (min-width: 760px) {
+  #more-projects { padding: 16px 0 12px; }
+  .more-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .more-list li { padding: 14px 0; }
+}
+
 /* Projects */
 .projects { display: grid; gap: 24px; }
 .project {

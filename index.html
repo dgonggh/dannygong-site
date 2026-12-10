@@ -32,7 +32,6 @@
   <meta name="twitter:image" content="https://dannygong.com/assets/img/og-image.png">
   <meta name="twitter:image:alt" content="Danny Gong, Web Developer and AI Specialist. Custom websites for businesses.">
   <link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script type="application/ld+json">
 {
@@ -102,54 +101,46 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/" aria-label="Danny Gong, home"><img src="/favicon.svg" width="28" height="28" alt="" decoding="async"><span>Danny Gong</span></a>
-    <nav class="nav" aria-label="Primary">
-      <ul class="nav-list">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#ai">AI</a></li>
-        <li><a href="#youtube">YouTube</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="#contact" data-topic="Website for my business">Work with me</a>
+<header class="site-header" id="top">
+  <div class="container">
+    <div class="header-bar">
+      <a class="brand" href="/" aria-label="Danny Gong, home"><img src="/favicon.svg" width="26" height="26" alt="" decoding="async"><span>Danny Gong</span></a>
+      <nav class="nav" aria-label="Primary"><ul class="nav-list"><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#contact" data-topic="Website for my business">Start a project</a>
+      <details class="menu">
+        <summary class="menu-btn" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></summary>
+        <nav class="menu-panel" aria-label="Menu"><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      </details>
+    </div>
   </div>
 </header>
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero-grid">
+    <div class="container">
       <div class="hero-copy">
-        <p class="eyebrow">Austin, Texas</p>
-        <h1 id="hero-title">Danny Gong</h1>
-        <p class="lede">Web developer and AI specialist since 2025. I build custom websites for businesses. I also interpret in ASL, work in real estate, and create on YouTube.</p>
+        <p class="eyebrow">Web developer in Austin, Texas</p>
+        <h1 id="hero-title">Custom websites for small businesses</h1>
+        <p class="lede">I design and build fast sites that bring in inquiries, then keep them running. Clients from New York to Honolulu.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#services">View work</a>
-          <a class="btn btn-secondary" href="#contact" data-topic="General inquiry">Contact</a>
-          <a class="btn btn-text" href="https://www.linkedin.com/in/danny-gong" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-primary" href="#contact" data-topic="Website for my business">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See work</a>
         </div>
-        <ul class="socials " aria-label="Social profiles"><li><a href="https://x.com/dannygong" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.76 10.8 21.4 2h-2.16l-6.62 7.63L7.3 2H2.5l8.03 11.62L2.5 22h2.16l7.03-8.1L16.7 22h4.8L13.76 10.8Zm-2.49 2.87-.81-1.15L5.2 3.5h2.8l5.21 7.43.81 1.15 6.84 9.76h-2.8l-5.79-8.17Z"/></svg><span><span class="sr-only">X: </span>@dannygong<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.tiktok.com/@dannygongrealtor" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.2 3h2.12c.18 1.53 1.1 2.86 2.4 3.62 1.02.6 2.16.8 3.28.8v2.2c-1.5-.02-2.96-.4-4.28-1.12v6.7a6.7 6.7 0 1 1-6.7-6.7c.28 0 .55.02.82.07v2.3a4.4 4.4 0 1 0 3.36 4.27V3Z"/></svg><span><span class="sr-only">TikTok: </span>@dannygongrealtor<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.linkedin.com/in/danny-gong" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 9.3H3.9V20h2.6V9.3ZM5.2 4A1.55 1.55 0 1 0 5.2 7.1 1.55 1.55 0 0 0 5.2 4ZM20.1 20h-2.6v-5.7c0-1.55-.53-2.6-1.87-2.6-1.02 0-1.63.69-1.9 1.36-.1.24-.12.58-.12.92V20h-2.6s.03-8.72 0-10.7h2.6v1.52c.35-.53 1.53-1.72 3.73-1.72 2.72 0 4.76 1.78 4.76 5.6V20Z"/></svg><span><span class="sr-only">LinkedIn: </span>danny-gong<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.facebook.com/profile.php?id=61560786146782" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.5 8.5V6.8c0-.7.15-1.1 1.15-1.1h1.35V3h-2.2C11.9 3 11 4.7 11 6.6v1.9H9v2.7h2V21h3.5v-9.8h2.35l.35-2.7H14.5Z"/></svg><span>Facebook<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.instagram.com/newmediainterpreting/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7.4A4.6 4.6 0 1 0 16.6 12 4.6 4.6 0 0 0 12 7.4Zm0 7.6A3 3 0 1 1 15 12a3 3 0 0 1-3 3Zm5.85-8.7a1.08 1.08 0 1 1-1.08-1.08 1.08 1.08 0 0 1 1.08 1.08ZM20.5 7.15a5.86 5.86 0 0 0-1.6-4.16 5.86 5.86 0 0 0-4.16-1.6c-1.64-.1-6.55-.1-8.19 0A5.9 5.9 0 0 0 2.4 7.14c-.1 1.64-.1 6.55 0 8.19a5.86 5.86 0 0 0 1.6 4.16 5.9 5.9 0 0 0 4.16 1.6c1.64.1 6.55.1 8.19 0a5.86 5.86 0 0 0 4.16-1.6 5.86 5.86 0 0 0 1.6-4.16c.1-1.64.1-6.54 0-8.18ZM18.2 17.7a3.34 3.34 0 0 1-1.88 1.88c-1.3.52-4.39.4-5.32.4s-4.03.11-5.32-.4A3.34 3.34 0 0 1 3.8 17.7c-.52-1.3-.4-4.39-.4-5.32s-.11-4.03.4-5.32A3.34 3.34 0 0 1 5.68 5.18c1.3-.52 4.39-.4 5.32-.4s4.03-.11 5.32.4A3.34 3.34 0 0 1 18.2 6.06c.52 1.3.4 4.39.4 5.32s.12 4.03-.4 5.32Z"/></svg><span><span class="sr-only">Instagram: </span>@newmediainterpreting<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@NewMediaInterpreting" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="sr-only">YouTube: </span>@NewMediaInterpreting<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@DeafJapanTV" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="sr-only">YouTube: </span>@DeafJapanTV<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@alohalifenow6305" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="sr-only">YouTube: </span>@alohalifenow6305<span class="sr-only"> (opens in a new tab)</span></span></a></li></ul>
       </div>
-      <aside class="glance" aria-label="At a glance">
-        <ul>
-          <li><a href="#services"><strong>Web developer and AI specialist</strong><span class="sub">Custom websites for businesses, with AI-assisted workflows, since 2025</span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
-          <li><a href="#about"><strong>ASL interpreter</strong><span class="sub">Owner of New Media Interpreting LLC</span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
-          <li><a href="#about"><strong>Realtor in Texas</strong><span class="sub">Agent recruiter for Graceful World Realty</span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
-          <li><a href="#youtube"><strong>YouTube creator</strong><span class="sub">@DeafJapanTV, @NewMediaInterpreting, @alohalifenow6305</span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
-        </ul>
-      </aside>
+      <div class="mockups" aria-hidden="true">
+        <div class="laptop"><div class="laptop-screen"><img src="/assets/img/gracefulpark-1100.webp" srcset="/assets/img/gracefulpark-640.webp 640w, /assets/img/gracefulpark-1100.webp 1100w" sizes="(min-width: 760px) 560px, 80vw" width="1100" height="688" alt="" decoding="async" fetchpriority="high"></div><div class="laptop-base"></div></div>
+        <div class="phone phone-a"><img src="/assets/img/kakaako-mobile.webp" width="300" height="615" alt="" decoding="async"></div>
+        <div class="phone phone-b"><img src="/assets/img/koaridge-mobile.webp" width="300" height="615" alt="" decoding="async"></div>
+      </div>
+      <p class="mockup-note">Three recent sites, all live now.</p>
     </div>
   </section>
 
-  <div class="capabilities"><div class="container"><ul aria-label="What I build with"><li>Custom builds</li><li>Cloudflare Pages and Workers</li><li>SEO built in</li><li>Lead capture</li><li>Multilingual</li><li>AI-assisted workflows</li></ul></div></div>
-
-  <section id="services" aria-labelledby="services-title">
+  <section id="work" class="work" aria-labelledby="work-title">
     <div class="container">
       <div class="section-head">
-        <p class="kicker">Services</p>
-        <h2 id="services-title">Websites that bring in inquiries</h2>
+        <p class="kicker">Work</p>
+        <h2 id="work-title">Websites that bring in inquiries</h2>
         <p class="lead">I design and build custom sites for small businesses. Here are four that are live now, each with one result you can check.</p>
       </div>
       <div class="proof-grid">
@@ -206,15 +197,38 @@
           </div>
         </article>
       </div>
-      <div class="faq">
-        <h3 class="faq-title">Common questions</h3>
-        <dl class="faq-list">
-          <div><dt>I already have a website.</dt><dd>I can rebuild it and forward your old address so existing links keep working.</dd></div>
-          <div><dt>I’m not technical.</dt><dd>You review a private preview, and nothing goes live until you say yes.</dd></div>
-          <div><dt>Who keeps it running?</dt><dd>I keep an eye on it after launch and handle updates.</dd></div>
-          <div><dt>What about hosting?</dt><dd>Sites run on Cloudflare, which keeps them fast and hosting costs low.</dd></div>
-        </dl>
+      <div class="clients">
+        <p class="clients-title">Sites built for</p>
+        <ul class="client-list"><li>Graceful World Realty</li><li>Triforce Auto Repair</li><li>Honolulu Home Build</li><li>Woof Meow Buddy</li></ul>
       </div>
+      
+      <div id="more-projects" class="more">
+        <h3 class="more-title">More projects</h3>
+        <ul class="more-list">
+        <li><a href="https://honoluluhomebuild.com" target="_blank" rel="noopener noreferrer">Honolulu Home Build <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a><p>A Honolulu renovation site with a free estimate path.</p></li>
+        <li><a href="https://www.woofmeowbuddy.com" target="_blank" rel="noopener noreferrer">Woof Meow Buddy <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a><p>Luxury pet care in Austin.</p></li>
+        <li><a href="https://triforceautorepair.com" target="_blank" rel="noopener noreferrer">Triforce Auto Repair <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a><p>Auto repair, PPF, tint and detail in Flushing, Queens.</p></li>
+        <li><span class="more-name">Levi Handyman</span><span class="more-status">Coming soon</span><p>A handyman site for Austin.</p></li>
+        <li><span class="more-name">Korea Medical Tourism Directory</span><span class="more-status">Coming soon</span><p>A multilingual directory for care in Korea.</p></li>
+        <li><span class="more-name">Miracle Max Yachts</span><span class="more-status">Coming soon</span><p>A website for Miracle Max Yachts.</p></li>
+        <li><span class="more-name">Oʻahu property management</span><span class="more-status">Coming soon</span><p>Independent property management on Oʻahu.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Services</p>
+        <h2 id="services-title">What you get</h2>
+        <p class="lead">One person handles the whole site, from the first draft to the day it goes live and after.</p>
+      </div>
+      <ul class="svc-grid">
+        <li class="svc"><h3>Design and build</h3><p>A custom site built from scratch and mobile first, around your copy, photos and brand.</p></li>
+        <li class="svc"><h3>Leads and languages</h3><p>Inquiry forms with spam protection, plus pages in the languages your clients speak.</p></li>
+        <li class="svc"><h3>Hosting and care</h3><p>Hosted on Cloudflare and watched after launch, with updates handled for you.</p></li>
+      </ul>
       <ol class="process" aria-label="How a project runs">
         
           <li><span class="step-num">01</span><h3>Preview</h3><p>A private link to review.</p></li>
@@ -223,133 +237,54 @@
           <li><span class="step-num">04</span><h3>Monitored</h3><p>I watch it after launch.</p></li>
       </ol>
       <div class="cta-band">
-        <div>
-          <p>Tell me what you do and who you want to reach. I’ll reply by email.</p>
-        </div>
+        <p>Tell me what you do and who you want to reach. I’ll reply by email.</p>
         <a class="btn btn-light" href="#contact" data-topic="Website for my business">Start a project</a>
       </div>
     </div>
   </section>
 
-  <section id="more-projects" aria-labelledby="more-title">
+  <section id="faq" class="faq-section" aria-labelledby="faq-title">
     <div class="container">
-      <h2 id="more-title" class="more-title">More projects</h2>
-      <ul class="more-list">
-        <li><a href="https://honoluluhomebuild.com" target="_blank" rel="noopener noreferrer">Honolulu Home Build <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a><p>A Honolulu renovation site with a free estimate path.</p></li>
-        <li><a href="https://www.woofmeowbuddy.com" target="_blank" rel="noopener noreferrer">Woof Meow Buddy <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a><p>Luxury pet care in Austin.</p></li>
-        <li><a href="https://triforceautorepair.com" target="_blank" rel="noopener noreferrer">Triforce Auto Repair <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a><p>Auto repair, PPF, tint and detail in Flushing, Queens.</p></li>
-        <li><span class="more-name">Levi Handyman</span><span class="more-status">Coming soon</span><p>A handyman site for Austin.</p></li>
-        <li><span class="more-name">Korea Medical Tourism Directory</span><span class="more-status">Coming soon</span><p>A multilingual directory for care in Korea.</p></li>
-        <li><span class="more-name">Miracle Max Yachts</span><span class="more-status">Coming soon</span><p>A website for Miracle Max Yachts.</p></li>
-        <li><span class="more-name">Oʻahu property management</span><span class="more-status">Coming soon</span><p>Independent property management on Oʻahu.</p></li>
+      <div class="section-head">
+        <p class="kicker">Questions</p>
+        <h2 id="faq-title">Common questions</h2>
+      </div>
+      <dl class="faq-list">
+          <div><dt>I already have a website.</dt><dd>I can rebuild it and forward your old address so existing links keep working.</dd></div>
+          <div><dt>I’m not technical.</dt><dd>You review a private preview, and nothing goes live until you say yes.</dd></div>
+          <div><dt>Who keeps it running?</dt><dd>I keep an eye on it after launch and handle updates.</dd></div>
+          <div><dt>What about hosting?</dt><dd>Sites run on Cloudflare, which keeps them fast and hosting costs low.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div>
+        <p class="kicker">About</p>
+        <h2 id="about-title">Hi, I’m Danny.</h2>
+        <p class="lead">I’m a web developer in Austin, Texas, building websites for businesses since 2025. Websites are my main work. I also have three other roles.</p>
+      </div>
+      <ul class="role-list">
+          <li><h3>ASL interpreter</h3><p>RID-certified (CI), and owner of New Media Interpreting LLC.</p></li>
+          <li><h3>Realtor</h3><p>Licensed in Texas and New York, and agent recruiter for Graceful World Realty.</p></li>
+          <li><h3>YouTube creator</h3><p>Three channels on sign language, interpreting and life in Hawaiʻi.</p></li>
       </ul>
     </div>
   </section>
 
-  <section id="ai" aria-labelledby="ai-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker">AI</p>
-        <h2 id="ai-title">How I use AI</h2>
-        <p class="lead">AI is part of how I build and maintain sites. Assistants handle routine work and report back, and I approve anything that goes live, costs money, or reaches a real person.</p>
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div class="contact-intro">
+        <p class="kicker">Contact</p>
+        <h2 id="contact-title">Start a project</h2>
+        <p class="lead">Tell me about your business and who you want to reach. I’ll reply by email.</p>
+        <ul class="contact-points">
+          <li>Based in Austin, Texas</li>
+          <li>Clients in Texas, New York and Hawaiʻi</li>
+        </ul>
       </div>
-      <ul class="tile-grid">
-        <li class="tile"><p class="num">01</p><h3>A team of specialized assistants</h3><p>13 or more AI assistants, each with a defined job: coordination, one for each website, analytics, an Airbnb host assistant, and property-management operations.</p></li>
-        <li class="tile"><p class="num">02</p><h3>Structured handoffs</h3><p>Assistants pass work to each other in a structured format, with my approval on every deploy, spend, and message to a real person.</p></li>
-        <li class="tile"><p class="num">03</p><h3>A daily digest</h3><p>A 5 a.m. summary across all of my sites, pulling from Analytics, Search Console, and Ads.</p></li>
-        <li class="tile"><p class="num">04</p><h3>Ads testing</h3><p>Google Ads A/B testing on the sites that run campaigns.</p></li>
-        <li class="tile"><p class="num">05</p><h3>AI-assisted coding</h3><p>A Claude Code and Codex workflow, with separate secrets for each assistant and secret scans before anything ships.</p></li>
-        <li class="tile"><p class="num">06</p><h3>Video and YouTube</h3><p>AI video with HeyGen, plus YouTube channel management.</p></li>
-      </ul>
-      <p class="callout">I approve every deploy, every spend, and every message to a real person.</p>
-    </div>
-  </section>
-
-  <section id="youtube" class="band" aria-labelledby="youtube-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker">Channels</p>
-        <h2 id="youtube-title">YouTube</h2>
-        <p class="lead">Three channels, each with a different job.</p>
-      </div>
-      <div class="yt-grid">
-        <article class="yt-card">
-          <h3>@DeafJapanTV</h3>
-          <p class="yt-stat">28.7K</p><p class="yt-stat-label">subscribers, as of October 2026</p>
-          <p>Explainers on Japanese Sign Language, American Sign Language, Japanese, and English.</p>
-          <a class="text-link" href="https://www.youtube.com/@DeafJapanTV" target="_blank" rel="noopener noreferrer">Watch on YouTube <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> @DeafJapanTV (opens in a new tab)</span></a>
-        </article>
-        <article class="yt-card">
-          <h3>@NewMediaInterpreting</h3>
-          
-          <p>Technical and other content interpreted into ASL, from the New Media Interpreting channel.</p>
-          <a class="text-link" href="https://www.youtube.com/@NewMediaInterpreting" target="_blank" rel="noopener noreferrer">Watch on YouTube <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> @NewMediaInterpreting (opens in a new tab)</span></a>
-        </article>
-        <article class="yt-card">
-          <h3>@alohalifenow6305</h3>
-          
-          <p>Local businesses, real estate, and interesting places in Hawaiʻi.</p>
-          <a class="text-link" href="https://www.youtube.com/@alohalifenow6305" target="_blank" rel="noopener noreferrer">Watch on YouTube <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> @alohalifenow6305 (opens in a new tab)</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" aria-labelledby="about-title">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-copy">
-          <p class="kicker">About</p>
-          <h2 id="about-title">Websites, sign language, and real estate</h2>
-          <p class="lead">I’m based in Austin, Texas. Since 2025 I have built websites and AI-assisted workflows for businesses. I also interpret in ASL and work in real estate.</p>
-          <div class="role-list">
-          <article class="role"><h3>ASL interpreter</h3><p>RID-certified (CI). Freelance interpreting in Austin across business, medical, real estate, and title and escrow settings. Native English and ASL speaker; also works in JSL and International Sign.</p></article>
-          <article class="role"><h3>Realtor and agent recruiter</h3><p>Licensed real estate agent in Texas and New York. Agent recruiter for Graceful World Realty.</p></article>
-          <article class="role"><h3>Airbnb host</h3><p>I host corporate rentals in Austin and Round Rock.</p></article>
-          <article class="role"><h3>Learning a trade</h3><p>Attending the Austin Career Institute Electrical Program, through 2027.</p></article>
-          </div>
-          <ul class="chips" aria-label="Skills and languages"><li>ASL</li><li>JSL</li><li>International Sign</li><li>English</li><li>Cloudflare</li><li>SEO</li><li>AI tools: Grok, Claude, Codex</li><li>Video and photo production</li></ul>
-        </div>
-        <div>
-          <p class="kicker">Timeline</p>
-          <ol class="timeline">
-          <li><span class="when">Now</span><h3>Austin, Texas</h3><p>Web developer and AI specialist, since 2025, building websites for businesses. Realtor, agent recruiter for Graceful World Realty, owner of New Media Interpreting LLC, and freelance ASL interpreter. Airbnb host in Austin and Round Rock. Attending the Austin Career Institute Electrical Program (through 2027).</p></li>
-          <li><span class="when">2015 to 2021</span><h3>Hawaiʻi</h3><p>Freelance ASL interpreting, including video relay (Stratus VRI), medical, and electrical-installation settings. Became a licensed Hawaiʻi real estate agent in 2016. Created @alohalifenow6305 about local businesses, real estate, and places in Hawaiʻi.</p></li>
-          <li><span class="when">2006 to 2014</span><h3>Japan and international work</h3><p>Founded and taught ASL at DeafJapan in Osaka (2006 to 2013). ASL professor at Nagoya University of Foreign Studies (2008 to 2013). English advisor at GIZA Music in Osaka (2005 to 2011). Interpreted and coordinated trainings and Deaf events across Asia, including JICA trainings in Tokyo and events in Hong Kong, Macau, Nara, and Mie.</p></li>
-          <li><span class="when">2002 to 2006</span><h3>New York City</h3><p>Freelance ASL interpreting in high schools, at Fedcap, and in hospitals.</p></li>
-          <li><span class="when">1998 to 2004</span><h3>Education</h3><p>BFA in Dramatic Writing, SUNY Purchase (1998 to 2002). Interpreter Education, LaGuardia Community College (2002 to 2004).</p></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="nmi" id="nmi">
-        <img src="/assets/img/nmi-1100.webp" srcset="/assets/img/nmi-640.webp 640w, /assets/img/nmi-1100.webp 1100w" sizes="(min-width: 861px) 440px, calc(100vw - 32px)" width="1100" height="688" alt="Homepage of New Media Interpreting with the tagline “A collection of interpreted and translated works.”" loading="lazy" decoding="async">
-        <div class="nmi-body">
-          <p class="kicker">Interpreting</p>
-          <h3>New Media Interpreting LLC</h3>
-          <p>I own New Media Interpreting, an ASL interpreting business. Its YouTube channel, @NewMediaInterpreting, interprets technical content into ASL.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://www.newmediainterpreting.com/" target="_blank" rel="noopener noreferrer">Visit newmediainterpreting.com <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="btn btn-secondary" href="https://www.youtube.com/@NewMediaInterpreting" target="_blank" rel="noopener noreferrer">YouTube channel <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" aria-labelledby="contact-title">
-    <div class="container">
-      <div class="contact-panel">
-        <div class="contact-intro">
-          <p class="kicker">Contact</p>
-          <h2 id="contact-title">Work with me</h2>
-          <p class="lead">Need a website for your business, or want to talk about interpreting, real estate, or a collaboration? Send a short note and I’ll reply soon.</p>
-          <div class="cta-row">
-            <a class="btn btn-outline-light" href="https://www.linkedin.com/in/danny-gong" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-          <p class="contact-note">Based in Austin, Texas.</p>
-        </div>
-        <form id="contact-form" class="contact-form" method="post" action="/api/lead" novalidate>
+      <form id="contact-form" class="contact-form" method="post" action="/api/lead" novalidate>
           <div class="form-grid">
             <div class="field f-name"><label for="f-name">Name</label><input id="f-name" name="name" type="text" maxlength="100" required aria-required="true" autocomplete="name"></div>
             <div class="field f-email"><label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="120" required aria-required="true" autocomplete="email"></div>
@@ -370,19 +305,33 @@
         </form>
         <script src="/assets/js/contact.js" defer></script>
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-      </div>
     </div>
   </section>
 
 </main>
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <p class="credit">Website by Danny Gong, Web Developer and AI Specialist</p>
-      <p class="copyright">© 2026 Danny Gong · Austin, Texas</p>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand brand-light" href="/"><img src="/favicon.svg" width="26" height="26" alt="" decoding="async"><span>Danny Gong</span></a>
+        <p>Custom websites for small businesses.</p>
+        <a class="btn btn-light btn-sm" href="#contact" data-topic="Website for my business">Start a project</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-title">Explore</p>
+        <ul class="foot-links"><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div class="foot-col foot-follow">
+        <p class="foot-title">Follow</p>
+        <ul class="foot-socials" aria-label="Social profiles"><li><a href="https://x.com/dannygong" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.76 10.8 21.4 2h-2.16l-6.62 7.63L7.3 2H2.5l8.03 11.62L2.5 22h2.16l7.03-8.1L16.7 22h4.8L13.76 10.8Zm-2.49 2.87-.81-1.15L5.2 3.5h2.8l5.21 7.43.81 1.15 6.84 9.76h-2.8l-5.79-8.17Z"/></svg><span><span class="soc-plat">X</span> @dannygong<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.tiktok.com/@dannygongrealtor" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.2 3h2.12c.18 1.53 1.1 2.86 2.4 3.62 1.02.6 2.16.8 3.28.8v2.2c-1.5-.02-2.96-.4-4.28-1.12v6.7a6.7 6.7 0 1 1-6.7-6.7c.28 0 .55.02.82.07v2.3a4.4 4.4 0 1 0 3.36 4.27V3Z"/></svg><span><span class="soc-plat">TikTok</span> @dannygongrealtor<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.linkedin.com/in/danny-gong" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 9.3H3.9V20h2.6V9.3ZM5.2 4A1.55 1.55 0 1 0 5.2 7.1 1.55 1.55 0 0 0 5.2 4ZM20.1 20h-2.6v-5.7c0-1.55-.53-2.6-1.87-2.6-1.02 0-1.63.69-1.9 1.36-.1.24-.12.58-.12.92V20h-2.6s.03-8.72 0-10.7h2.6v1.52c.35-.53 1.53-1.72 3.73-1.72 2.72 0 4.76 1.78 4.76 5.6V20Z"/></svg><span><span class="soc-plat">LinkedIn</span> danny-gong<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.facebook.com/profile.php?id=61560786146782" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.5 8.5V6.8c0-.7.15-1.1 1.15-1.1h1.35V3h-2.2C11.9 3 11 4.7 11 6.6v1.9H9v2.7h2V21h3.5v-9.8h2.35l.35-2.7H14.5Z"/></svg><span><span class="soc-plat">Facebook</span><span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.instagram.com/newmediainterpreting/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7.4A4.6 4.6 0 1 0 16.6 12 4.6 4.6 0 0 0 12 7.4Zm0 7.6A3 3 0 1 1 15 12a3 3 0 0 1-3 3Zm5.85-8.7a1.08 1.08 0 1 1-1.08-1.08 1.08 1.08 0 0 1 1.08 1.08ZM20.5 7.15a5.86 5.86 0 0 0-1.6-4.16 5.86 5.86 0 0 0-4.16-1.6c-1.64-.1-6.55-.1-8.19 0A5.9 5.9 0 0 0 2.4 7.14c-.1 1.64-.1 6.55 0 8.19a5.86 5.86 0 0 0 1.6 4.16 5.9 5.9 0 0 0 4.16 1.6c1.64.1 6.55.1 8.19 0a5.86 5.86 0 0 0 4.16-1.6 5.86 5.86 0 0 0 1.6-4.16c.1-1.64.1-6.54 0-8.18ZM18.2 17.7a3.34 3.34 0 0 1-1.88 1.88c-1.3.52-4.39.4-5.32.4s-4.03.11-5.32-.4A3.34 3.34 0 0 1 3.8 17.7c-.52-1.3-.4-4.39-.4-5.32s-.11-4.03.4-5.32A3.34 3.34 0 0 1 5.68 5.18c1.3-.52 4.39-.4 5.32-.4s4.03-.11 5.32.4A3.34 3.34 0 0 1 18.2 6.06c.52 1.3.4 4.39.4 5.32s.12 4.03-.4 5.32Z"/></svg><span><span class="soc-plat">Instagram</span> @newmediainterpreting<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@NewMediaInterpreting" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="soc-plat">YouTube</span> @NewMediaInterpreting<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@DeafJapanTV" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="soc-plat">YouTube</span> @DeafJapanTV<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@alohalifenow6305" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="soc-plat">YouTube</span> @alohalifenow6305<span class="sr-only"> (opens in a new tab)</span></span></a></li></ul>
+      </div>
     </div>
-    <ul class="socials " aria-label="Social profiles"><li><a href="https://x.com/dannygong" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.76 10.8 21.4 2h-2.16l-6.62 7.63L7.3 2H2.5l8.03 11.62L2.5 22h2.16l7.03-8.1L16.7 22h4.8L13.76 10.8Zm-2.49 2.87-.81-1.15L5.2 3.5h2.8l5.21 7.43.81 1.15 6.84 9.76h-2.8l-5.79-8.17Z"/></svg><span><span class="sr-only">X: </span>@dannygong<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.tiktok.com/@dannygongrealtor" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.2 3h2.12c.18 1.53 1.1 2.86 2.4 3.62 1.02.6 2.16.8 3.28.8v2.2c-1.5-.02-2.96-.4-4.28-1.12v6.7a6.7 6.7 0 1 1-6.7-6.7c.28 0 .55.02.82.07v2.3a4.4 4.4 0 1 0 3.36 4.27V3Z"/></svg><span><span class="sr-only">TikTok: </span>@dannygongrealtor<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.linkedin.com/in/danny-gong" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 9.3H3.9V20h2.6V9.3ZM5.2 4A1.55 1.55 0 1 0 5.2 7.1 1.55 1.55 0 0 0 5.2 4ZM20.1 20h-2.6v-5.7c0-1.55-.53-2.6-1.87-2.6-1.02 0-1.63.69-1.9 1.36-.1.24-.12.58-.12.92V20h-2.6s.03-8.72 0-10.7h2.6v1.52c.35-.53 1.53-1.72 3.73-1.72 2.72 0 4.76 1.78 4.76 5.6V20Z"/></svg><span><span class="sr-only">LinkedIn: </span>danny-gong<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.facebook.com/profile.php?id=61560786146782" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.5 8.5V6.8c0-.7.15-1.1 1.15-1.1h1.35V3h-2.2C11.9 3 11 4.7 11 6.6v1.9H9v2.7h2V21h3.5v-9.8h2.35l.35-2.7H14.5Z"/></svg><span>Facebook<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.instagram.com/newmediainterpreting/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7.4A4.6 4.6 0 1 0 16.6 12 4.6 4.6 0 0 0 12 7.4Zm0 7.6A3 3 0 1 1 15 12a3 3 0 0 1-3 3Zm5.85-8.7a1.08 1.08 0 1 1-1.08-1.08 1.08 1.08 0 0 1 1.08 1.08ZM20.5 7.15a5.86 5.86 0 0 0-1.6-4.16 5.86 5.86 0 0 0-4.16-1.6c-1.64-.1-6.55-.1-8.19 0A5.9 5.9 0 0 0 2.4 7.14c-.1 1.64-.1 6.55 0 8.19a5.86 5.86 0 0 0 1.6 4.16 5.9 5.9 0 0 0 4.16 1.6c1.64.1 6.55.1 8.19 0a5.86 5.86 0 0 0 4.16-1.6 5.86 5.86 0 0 0 1.6-4.16c.1-1.64.1-6.54 0-8.18ZM18.2 17.7a3.34 3.34 0 0 1-1.88 1.88c-1.3.52-4.39.4-5.32.4s-4.03.11-5.32-.4A3.34 3.34 0 0 1 3.8 17.7c-.52-1.3-.4-4.39-.4-5.32s-.11-4.03.4-5.32A3.34 3.34 0 0 1 5.68 5.18c1.3-.52 4.39-.4 5.32-.4s4.03-.11 5.32.4A3.34 3.34 0 0 1 18.2 6.06c.52 1.3.4 4.39.4 5.32s.12 4.03-.4 5.32Z"/></svg><span><span class="sr-only">Instagram: </span>@newmediainterpreting<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@NewMediaInterpreting" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="sr-only">YouTube: </span>@NewMediaInterpreting<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@DeafJapanTV" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="sr-only">YouTube: </span>@DeafJapanTV<span class="sr-only"> (opens in a new tab)</span></span></a></li><li><a href="https://www.youtube.com/@alohalifenow6305" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.22-.86-.9-1.54-1.76-1.76C19.5 5.4 12 5.4 12 5.4s-7.5 0-8.84.44C2.3 6.06 1.62 6.74 1.4 7.6 1 9 1 12.2 1 12.2s0 3.2.4 4.6c.22.86.9 1.54 1.76 1.76C4.5 19 12 19 12 19s7.5 0 8.84-.44c.86-.22 1.54-.9 1.76-1.76.4-1.4.4-4.6.4-4.6ZM9.75 15.5v-6.6l6.2 3.3-6.2 3.3Z"/></svg><span><span class="sr-only">YouTube: </span>@alohalifenow6305<span class="sr-only"> (opens in a new tab)</span></span></a></li></ul>
+    <div class="foot-bottom">
+      <p>© 2026 Danny Gong · Austin, Texas</p>
+      <a href="#top">Back to top</a>
+    </div>
   </div>
 </footer>
+<script src="/assets/js/nav.js" defer></script>
 </body>
 </html>

@@ -45,32 +45,59 @@ def img(slug, alt, eager=False):
     return (f'<img src="/assets/img/{slug}-1100.webp" srcset="/assets/img/{slug}-640.webp 640w, /assets/img/{slug}-1100.webp 1100w" '
             f'sizes="(min-width: 861px) 560px, calc(100vw - 32px)" width="1100" height="688" alt="{esc(alt)}" loading="lazy" decoding="async">')
 
+MENU_ICON = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>'
+NAV_LINKS = [("work", "Work"), ("services", "Services"), ("about", "About"), ("contact", "Contact")]
+
 def header(home=False):
     p = "" if home else "/"
-    return f'''<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/" aria-label="Danny Gong, home"><img src="/favicon.svg" width="28" height="28" alt="" decoding="async"><span>Danny Gong</span></a>
-    <nav class="nav" aria-label="Primary">
-      <ul class="nav-list">
-        <li><a href="{p}#services">Services</a></li>
-        <li><a href="{p}#ai">AI</a></li>
-        <li><a href="{p}#youtube">YouTube</a></li>
-        <li><a href="{p}#about">About</a></li>
-        <li><a href="{p}#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="{p}#contact" data-topic="Website for my business">Work with me</a>
+    links = "".join(f'<li><a href="{p}#{a}">{t}</a></li>' for a, t in NAV_LINKS)
+    return f'''<header class="site-header" id="top">
+  <div class="container">
+    <div class="header-bar">
+      <a class="brand" href="/" aria-label="Danny Gong, home"><img src="/favicon.svg" width="26" height="26" alt="" decoding="async"><span>Danny Gong</span></a>
+      <nav class="nav" aria-label="Primary"><ul class="nav-list">{links}</ul></nav>
+      <a class="btn btn-primary btn-sm header-cta" href="{p}#contact" data-topic="Website for my business">Start a project</a>
+      <details class="menu">
+        <summary class="menu-btn" aria-label="Open menu">{MENU_ICON}</summary>
+        <nav class="menu-panel" aria-label="Menu"><ul>{links}</ul></nav>
+      </details>
+    </div>
   </div>
 </header>'''
 
-def footer():
+def footer_socials():
+    items = []
+    for key, label, aria, url in SOCIALS:
+        plat = aria.split(" (")[0]
+        pre = "" if plat == label else f'<span class="sr-only">{esc(plat)}: </span>'
+        handle = "" if plat == label else f' {esc(label)}'
+        items.append(f'<li><a href="{url}" {EXT}>{ICONS[key]}<span><span class="soc-plat">{esc(plat)}</span>{handle}{NEWTAB}</span></a></li>')
+    return '<ul class="foot-socials" aria-label="Social profiles">' + "".join(items) + "</ul>"
+
+def footer(home=True):
+    p = "" if home else "/"
+    links = "".join(f'<li><a href="{p}#{a}">{t}</a></li>' for a, t in NAV_LINKS)
     return f'''<footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <p class="credit">Website by Danny Gong, Web Developer and AI Specialist</p>
-      <p class="copyright">© 2026 Danny Gong · Austin, Texas</p>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand brand-light" href="/"><img src="/favicon.svg" width="26" height="26" alt="" decoding="async"><span>Danny Gong</span></a>
+        <p>{esc(FOOTER_LINE)}</p>
+        <a class="btn btn-light btn-sm" href="{p}#contact" data-topic="Website for my business">Start a project</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-title">Explore</p>
+        <ul class="foot-links">{links}</ul>
+      </div>
+      <div class="foot-col foot-follow">
+        <p class="foot-title">Follow</p>
+        {footer_socials()}
+      </div>
     </div>
-    {socials()}
+    <div class="foot-bottom">
+      <p>© 2026 Danny Gong · Austin, Texas</p>
+      <a href="#top">Back to top</a>
+    </div>
   </div>
 </footer>'''
 
@@ -234,7 +261,6 @@ def head(title, desc, canonical, robots="index,follow,max-image-preview:large", 
   <meta name="twitter:image" content="{og_img}">
   <meta name="twitter:image:alt" content="{esc(OG_ALT)}">
   <link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
 {extra}</head>'''
 
@@ -245,24 +271,14 @@ def build_index():
           <div><dt>{tq(q)}</dt><dd>{tq(a)}</dd></div>''' for q, a in COMMON_QUESTIONS)
     steps = "".join(f'''
           <li><span class="step-num">{i:02d}</span><h3>{esc(title)}</h3><p>{esc(line)}</p></li>''' for i, (title, line) in enumerate(PROCESS_STEPS, 1))
-    tiles = "".join(f'''
-        <li class="tile"><p class="num">{i:02d}</p><h3>{esc(t)}</h3><p>{esc(d)}</p></li>''' for i, (t, d) in enumerate(AI_TILES, 1))
-    yts = ""
-    for y in YOUTUBE:
-        stat = f'<p class="yt-stat">{esc(y["stat"])}</p><p class="yt-stat-label">{esc(y["stat_label"])}</p>' if y.get("stat") else ""
-        yts += f'''
-        <article class="yt-card">
-          <h3>{esc(y["handle"])}</h3>
-          {stat}
-          <p>{esc(y["desc"])}</p>
-          <a class="text-link" href="{y["url"]}" {EXT}>Watch on YouTube {ARROW_UR}<span class="sr-only"> {esc(y["handle"])} (opens in a new tab)</span></a>
-        </article>'''
+    services = "".join(f'''
+        <li class="svc"><h3>{esc(t)}</h3><p>{tq(d)}</p></li>''' for i, (t, d) in enumerate(SERVICE_CARDS, 1))
+    clients = "".join(f"<li>{esc(n)}</li>" for n in CLIENT_NAMES)
+    quotes = "".join(f'''
+        <figure class="quote"><blockquote>{tq(q)}</blockquote><figcaption>{esc(n)}, {esc(b)}</figcaption></figure>''' for q, n, b in TESTIMONIALS)
+    quotes_html = f'<div class="quotes">{quotes}\n      </div>' if TESTIMONIALS else ""
     roles = "".join(f'''
-          <article class="role"><h3>{esc(t)}</h3><p>{esc(d)}</p></article>''' for t, d in ROLES)
-    chips = "".join(f"<li>{esc(c)}</li>" for c in SKILL_CHIPS)
-    tl = "".join(f'''
-          <li><span class="when">{esc(w)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>''' for w, t, d in TIMELINE)
-    caps = "".join(f"<li>{esc(c)}</li>" for c in CAPABILITIES)
+          <li><h3>{esc(t)}</h3><p>{tq(d)}</p></li>''' for t, d in ABOUT_ROLES)
     ld = json.dumps(person_ld(), ensure_ascii=False, indent=2)
     extra = f'  <script type="application/ld+json">\n{ld}\n  </script>\n'
     return f'''<!DOCTYPE html>
@@ -274,142 +290,107 @@ def build_index():
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero-grid">
+    <div class="container">
       <div class="hero-copy">
-        <p class="eyebrow">Austin, Texas</p>
-        <h1 id="hero-title">Danny Gong</h1>
-        <p class="lede">Web developer and AI specialist since 2025. I build custom websites for businesses. I also interpret in ASL, work in real estate, and create on YouTube.</p>
+        <p class="eyebrow">{esc(HERO_EYEBROW)}</p>
+        <h1 id="hero-title">{esc(HERO_TITLE)}</h1>
+        <p class="lede">{tq(HERO_LINE)}</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#services">View work</a>
-          <a class="btn btn-secondary" href="#contact" data-topic="General inquiry">Contact</a>
-          <a class="btn btn-text" href="{LINKEDIN}" {EXT}>LinkedIn {ARROW_UR}{NEWTAB}</a>
+          <a class="btn btn-primary" href="#contact" data-topic="Website for my business">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See work</a>
         </div>
-        {socials()}
       </div>
-      <aside class="glance" aria-label="At a glance">
-        <ul>
-          <li><a href="#services"><strong>Web developer and AI specialist</strong><span class="sub">Custom websites for businesses, with AI-assisted workflows, since 2025</span><span class="arrow">{ARROW_R}</span></a></li>
-          <li><a href="#about"><strong>ASL interpreter</strong><span class="sub">Owner of New Media Interpreting LLC</span><span class="arrow">{ARROW_R}</span></a></li>
-          <li><a href="#about"><strong>Realtor in Texas</strong><span class="sub">Agent recruiter for Graceful World Realty</span><span class="arrow">{ARROW_R}</span></a></li>
-          <li><a href="#youtube"><strong>YouTube creator</strong><span class="sub">@DeafJapanTV, @NewMediaInterpreting, @alohalifenow6305</span><span class="arrow">{ARROW_R}</span></a></li>
-        </ul>
-      </aside>
+      <div class="mockups" aria-hidden="true">
+        <div class="laptop"><div class="laptop-screen"><img src="/assets/img/gracefulpark-1100.webp" srcset="/assets/img/gracefulpark-640.webp 640w, /assets/img/gracefulpark-1100.webp 1100w" sizes="(min-width: 760px) 560px, 80vw" width="1100" height="688" alt="" decoding="async" fetchpriority="high"></div><div class="laptop-base"></div></div>
+        <div class="phone phone-a"><img src="/assets/img/kakaako-mobile.webp" width="300" height="615" alt="" decoding="async"></div>
+        <div class="phone phone-b"><img src="/assets/img/koaridge-mobile.webp" width="300" height="615" alt="" decoding="async"></div>
+      </div>
+      <p class="mockup-note">Three recent sites, all live now.</p>
     </div>
   </section>
 
-  <div class="capabilities"><div class="container"><ul aria-label="What I build with">{caps}</ul></div></div>
-
-  <section id="services" aria-labelledby="services-title">
+  <section id="work" class="work" aria-labelledby="work-title">
     <div class="container">
       <div class="section-head">
-        <p class="kicker">Services</p>
-        <h2 id="services-title">{esc(SERVICES_HEADLINE)}</h2>
+        <p class="kicker">Work</p>
+        <h2 id="work-title">{esc(SERVICES_HEADLINE)}</h2>
         <p class="lead">{tq(SERVICES_INTRO)}</p>
       </div>
       <div class="proof-grid">{proofs}
       </div>
-      <div class="faq">
-        <h3 class="faq-title">Common questions</h3>
-        <dl class="faq-list">{faqs}
-        </dl>
+      <div class="clients">
+        <p class="clients-title">Sites built for</p>
+        <ul class="client-list">{clients}</ul>
       </div>
+      {quotes_html}
+      <div id="more-projects" class="more">
+        <h3 class="more-title">More projects</h3>
+        <ul class="more-list">{more}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Services</p>
+        <h2 id="services-title">What you get</h2>
+        <p class="lead">One person handles the whole site, from the first draft to the day it goes live and after.</p>
+      </div>
+      <ul class="svc-grid">{services}
+      </ul>
       <ol class="process" aria-label="How a project runs">
         {steps}
       </ol>
       <div class="cta-band">
-        <div>
-          <p>{tq(SERVICES_CTA_TEXT)}</p>
-        </div>
+        <p>{tq(SERVICES_CTA_TEXT)}</p>
         <a class="btn btn-light" href="#contact" data-topic="Website for my business">{esc(SERVICES_CTA_BUTTON)}</a>
       </div>
     </div>
   </section>
 
-  <section id="more-projects" aria-labelledby="more-title">
+  <section id="faq" class="faq-section" aria-labelledby="faq-title">
     <div class="container">
-      <h2 id="more-title" class="more-title">More projects</h2>
-      <ul class="more-list">{more}
+      <div class="section-head">
+        <p class="kicker">Questions</p>
+        <h2 id="faq-title">Common questions</h2>
+      </div>
+      <dl class="faq-list">{faqs}
+      </dl>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div>
+        <p class="kicker">About</p>
+        <h2 id="about-title">{tq(ABOUT_TITLE)}</h2>
+        <p class="lead">{tq(ABOUT_LEAD)}</p>
+      </div>
+      <ul class="role-list">{roles}
       </ul>
     </div>
   </section>
 
-  <section id="ai" aria-labelledby="ai-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker">AI</p>
-        <h2 id="ai-title">How I use AI</h2>
-        <p class="lead">AI is part of how I build and maintain sites. Assistants handle routine work and report back, and I approve anything that goes live, costs money, or reaches a real person.</p>
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div class="contact-intro">
+        <p class="kicker">Contact</p>
+        <h2 id="contact-title">Start a project</h2>
+        <p class="lead">Tell me about your business and who you want to reach. I’ll reply by email.</p>
+        <ul class="contact-points">
+          <li>Based in Austin, Texas</li>
+          <li>Clients in Texas, New York and Hawaiʻi</li>
+        </ul>
       </div>
-      <ul class="tile-grid">{tiles}
-      </ul>
-      <p class="callout">I approve every deploy, every spend, and every message to a real person.</p>
-    </div>
-  </section>
-
-  <section id="youtube" class="band" aria-labelledby="youtube-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker">Channels</p>
-        <h2 id="youtube-title">YouTube</h2>
-        <p class="lead">Three channels, each with a different job.</p>
-      </div>
-      <div class="yt-grid">{yts}
-      </div>
-    </div>
-  </section>
-
-  <section id="about" aria-labelledby="about-title">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-copy">
-          <p class="kicker">About</p>
-          <h2 id="about-title">Websites, sign language, and real estate</h2>
-          <p class="lead">I’m based in Austin, Texas. Since 2025 I have built websites and AI-assisted workflows for businesses. I also interpret in ASL and work in real estate.</p>
-          <div class="role-list">{roles}
-          </div>
-          <ul class="chips" aria-label="Skills and languages">{chips}</ul>
-        </div>
-        <div>
-          <p class="kicker">Timeline</p>
-          <ol class="timeline">{tl}
-          </ol>
-        </div>
-      </div>
-
-      <div class="nmi" id="nmi">
-        <img src="/assets/img/nmi-1100.webp" srcset="/assets/img/nmi-640.webp 640w, /assets/img/nmi-1100.webp 1100w" sizes="(min-width: 861px) 440px, calc(100vw - 32px)" width="1100" height="688" alt="Homepage of New Media Interpreting with the tagline “A collection of interpreted and translated works.”" loading="lazy" decoding="async">
-        <div class="nmi-body">
-          <p class="kicker">Interpreting</p>
-          <h3>New Media Interpreting LLC</h3>
-          <p>I own New Media Interpreting, an ASL interpreting business. Its YouTube channel, @NewMediaInterpreting, interprets technical content into ASL.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="{NMI_URL}" {EXT}>Visit newmediainterpreting.com {ARROW_UR}{NEWTAB}</a>
-            <a class="btn btn-secondary" href="https://www.youtube.com/@NewMediaInterpreting" {EXT}>YouTube channel {ARROW_UR}{NEWTAB}</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" aria-labelledby="contact-title">
-    <div class="container">
-      <div class="contact-panel">
-        <div class="contact-intro">
-          <p class="kicker">Contact</p>
-          <h2 id="contact-title">Work with me</h2>
-          <p class="lead">Need a website for your business, or want to talk about interpreting, real estate, or a collaboration? Send a short note and I’ll reply soon.</p>
-          <div class="cta-row">
-            <a class="btn btn-outline-light" href="{LINKEDIN}" {EXT}>LinkedIn {ARROW_UR}{NEWTAB}</a>
-          </div>
-          <p class="contact-note">Based in Austin, Texas.</p>
-        </div>
-        {contact_form()}
-      </div>
+      {contact_form()}
     </div>
   </section>
 
 </main>
-{footer()}
+{footer(home=True)}
+<script src="/assets/js/nav.js" defer></script>
 </body>
 </html>
 '''
@@ -434,7 +415,8 @@ def build_404():
     </div>
   </section>
 </main>
-{footer()}
+{footer(home=False)}
+<script src="/assets/js/nav.js" defer></script>
 </body>
 </html>
 '''

@@ -37,6 +37,29 @@ SAME_AS = [s[3] for s in SOCIALS]
 
 CAPABILITIES = ["Custom builds", "Cloudflare Pages and Workers", "SEO built in", "Lead capture", "Multilingual", "AI-assisted workflows"]
 
+# Redesign v3: hero, services, proof and about copy. Facts only.
+HERO_EYEBROW = "Web developer in Austin, Texas"
+HERO_TITLE = "Custom websites for small businesses"
+HERO_LINE = "I design and build fast sites that bring in inquiries, then keep them running. Clients from New York to Honolulu."
+SERVICE_CARDS = [
+    ("Design and build", "A custom site built from scratch and mobile first, around your copy, photos and brand."),
+    ("Leads and languages", "Inquiry forms with spam protection, plus pages in the languages your clients speak."),
+    ("Hosting and care", "Hosted on Cloudflare and watched after launch, with updates handled for you."),
+]
+# Proof beside the work: real client names only.
+CLIENT_NAMES = ["Graceful World Realty", "Triforce Auto Repair", "Honolulu Home Build", "Woof Meow Buddy"]
+# Real testimonials only, as (quote, name, business). Never invent one. Empty means the slot is not shown.
+TESTIMONIALS = []
+ABOUT_TITLE = "Hi, I'm Danny."
+ABOUT_LEAD = ("I'm a web developer in Austin, Texas, building websites for businesses since 2025. "
+              "Websites are my main work. I also have three other roles.")
+ABOUT_ROLES = [
+    ("ASL interpreter", "RID-certified (CI), and owner of New Media Interpreting LLC."),
+    ("Realtor", "Licensed in Texas and New York, and agent recruiter for Graceful World Realty."),
+    ("YouTube creator", "Three channels on sign language, interpreting and life in Hawaiʻi."),
+]
+FOOTER_LINE = "Custom websites for small businesses."
+
 # Services section copy. Approved by Danny. Every number here was checked against the live sites on Dec 5, 2026.
 SERVICES_HEADLINE = "Websites that bring in inquiries"
 SERVICES_INTRO = (

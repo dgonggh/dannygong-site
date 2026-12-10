@@ -277,6 +277,17 @@ def build_index():
     quotes = "".join(f'''
         <figure class="quote"><blockquote>{tq(q)}</blockquote><figcaption>{esc(n)}, {esc(b)}</figcaption></figure>''' for q, n, b in TESTIMONIALS)
     quotes_html = f'<div class="quotes">{quotes}\n      </div>' if TESTIMONIALS else ""
+    tiles = "".join(f'''
+        <li class="tile"><h3>{esc(t)}</h3><p>{tq(d)}</p></li>''' for t, d in AI_TILES)
+    yts = ""
+    for y in YOUTUBE:
+        stat = f'<p class="yt-stat">{esc(y["stat"])}</p><p class="yt-stat-label">{esc(y["stat_label"])}</p>' if y.get("stat") else ""
+        yts += f'''
+        <article class="yt-card">
+          <p class="yt-handle">{ICONS["youtube"]}<span>{esc(y["handle"])}</span></p>
+          {stat}
+          <p class="yt-desc">{tq(y["desc"])}</p>
+        </article>'''
     roles = "".join(f'''
           <li><h3>{esc(t)}</h3><p>{tq(d)}</p></li>''' for t, d in ABOUT_ROLES)
     ld = json.dumps(person_ld(), ensure_ascii=False, indent=2)
@@ -350,6 +361,18 @@ def build_index():
     </div>
   </section>
 
+  <section id="ai" class="ai" aria-labelledby="ai-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">AI</p>
+        <h2 id="ai-title">How I use AI</h2>
+        <p class="lead">AI is part of how I build and maintain sites. Assistants handle routine work and report back, and I approve anything that goes live, costs money, or reaches a real person.</p>
+      </div>
+      <ul class="tile-grid">{tiles}
+      </ul>
+    </div>
+  </section>
+
   <section id="faq" class="faq-section" aria-labelledby="faq-title">
     <div class="container">
       <div class="section-head">
@@ -370,6 +393,18 @@ def build_index():
       </div>
       <ul class="role-list">{roles}
       </ul>
+    </div>
+  </section>
+
+  <section id="youtube" class="youtube" aria-labelledby="youtube-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Channels</p>
+        <h2 id="youtube-title">YouTube</h2>
+        <p class="lead">Three channels, each with a different job.</p>
+      </div>
+      <div class="yt-grid">{yts}
+      </div>
     </div>
   </section>
 

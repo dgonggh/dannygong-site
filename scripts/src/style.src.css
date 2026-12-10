@@ -181,6 +181,24 @@ section { padding: 56px 0; }
 .faq-list dt { font-size: 15.5px; font-weight: 650; color: var(--ink); line-height: 1.35; }
 .faq-list dd { margin-top: 4px; color: var(--muted); font-size: 14.5px; line-height: 1.5; text-wrap: pretty; }
 
+/* AI: light band, cards with accent bar */
+.ai { background: var(--bg); }
+.tile-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.tile::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 3px; background: var(--accent); margin-bottom: 14px; }
+.tile h3 { font-size: 16px; font-weight: 650; margin-bottom: 4px; }
+.tile p { font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+
+/* YouTube: white band, 3 channel cards, no links (social links live in the footer) */
+.youtube { background: var(--surface); border-top: 1px solid var(--line); }
+.yt-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.yt-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.yt-handle { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 650; color: var(--ink); letter-spacing: -0.02em; }
+.yt-handle .icon { width: 20px; height: 20px; }
+.yt-stat { font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -0.035em; color: var(--ink); margin-top: 6px; }
+.yt-stat-label { font-size: 12.5px; color: var(--soft); }
+.yt-desc { font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+
 /* About */
 .about-grid { display: grid; gap: 24px; }
 .role-list { border-top: 1px solid var(--line-2); }
@@ -265,6 +283,9 @@ section { padding: 56px 0; }
   .client-list { display: flex; flex-wrap: wrap; gap: 6px 28px; }
   .proof-media { aspect-ratio: 16 / 9; }
   .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tile, .yt-card { padding: 22px; }
+  .yt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .more-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
   .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .svc { padding: 22px; }

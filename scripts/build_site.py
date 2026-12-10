@@ -4,6 +4,8 @@ import html, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from content import *
+import hashlib
+ASSET_V = hashlib.sha1((Path(__file__).parent / "src" / "style.src.css").read_bytes()).hexdigest()[:8]
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = Path(__file__).resolve().parent / "src"
@@ -261,7 +263,7 @@ def head(title, desc, canonical, robots="index,follow,max-image-preview:large", 
   <meta name="twitter:image" content="{og_img}">
   <meta name="twitter:image:alt" content="{esc(OG_ALT)}">
   <link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
 {extra}</head>'''
 
 def build_index():
@@ -425,7 +427,7 @@ def build_index():
 
 </main>
 {footer(home=True)}
-<script src="/assets/js/nav.js" defer></script>
+<script src="/assets/js/nav.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''
@@ -451,7 +453,7 @@ def build_404():
   </section>
 </main>
 {footer(home=False)}
-<script src="/assets/js/nav.js" defer></script>
+<script src="/assets/js/nav.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''

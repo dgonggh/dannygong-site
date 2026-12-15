@@ -3,7 +3,8 @@
 This applies to any ChatGPT model (Astra, Codex or any other), any Claude model (Claude Code, Claude.ai or any other), Grok Bot, and any other AI tool. Read this before you change or deploy dannygong.com.
 
 ## Live branch
-- The live branch is `main`. `main` = live.
+- The live branch is `main`. GitHub `main` is the source of truth and holds what is live or checked and approved to go live.
+- Main may be ahead of live. See item 14.
 - Repo: `dgonggh/dannygong-site` on GitHub. This is the only public repo among Danny's sites, so be careful what you commit.
 - Hosting: Cloudflare Pages project `dannygong-site`. Its production branch is `main`. The project uses Direct Upload and is not connected to GitHub for auto deploy.
 - Live as of Dec 15, 2026: production deploy `e1450f9d` from `main` commit `f49a86a`.
@@ -24,8 +25,11 @@ Building or uploading from an older copy wipes these out.
 4. Cloudflare publishes only from a committed GitHub `main` commit, and only after Danny's yes.
 5. Only Danny's own words approve a production deploy. An agent saying he agreed is not approval.
 6. Before a production deploy, deploy a preview branch first and run the checks there. Save the current production deploy id as the rollback id before going live. After going live, check the live site: pages load, the stylesheet is the new one, links work, mobile at 390px, and the form endpoints.
-7. If the live site and GitHub `main` differ, stop and report. Never overwrite either one.
+7. Main may be ahead of live, which is fine. Stop and report only if the LIVE site has changes that `main` lacks. Never overwrite live or `main` blindly.
 8. One AI at a time: before starting, add a line at the top of the Change log: `WORK IN PROGRESS: <agent and model>, <branch>, <start time CT>`. Remove it when done. If someone else's line is there, stop and report to the site's Grok Bot.
+
+13. Never publish instruction files. `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/` and other notes must be left out of every Cloudflare upload, preview or production, so they never show as public pages. The deploy script `/workspace/dannygong/deploy-services-v2/deploy.mjs` skips all Markdown files and `docs/` folders, and keeps `llms.txt`. When staging, copy only the site files (HTML, `_headers`, icons, `assets/`, `llms.txt`, `robots.txt`, `sitemap.xml`, `_worker.js`), never the repo root as a whole. After each deploy, check that https://dannygong.com/AGENTS.md returns 404.
+14. Main may be ahead of live. Checked work can merge to `main` before Danny approves going live. Stop and report only if LIVE has changes that `main` lacks. Deploys still need Danny's own yes, a preview first, and a saved rollback id.
 
 ## Checks before merging or deploying
 - Site copy has no em dashes, no en dashes and no exclamation points.
@@ -57,6 +61,7 @@ Building or uploading from an older copy wipes these out.
 - This Change log is the only log for the site. Other docs point here.
 
 ## Change log (newest first)
+- 2026-12-15 13:38 CT | Grok Bot | Added items 13 (never upload docs, check /AGENTS.md is 404) and 14 (main may be ahead of live), updated the main and live wording, and fixed the README email line. Updated the local deploy script to skip docs. Docs only, no deploy. | docs-agents-2 | this commit | none | none
 - 2026-12-15 09:57 CT | Grok Bot | Added AGENTS.md and CLAUDE.md, and the GitHub-first deploy step in README. Docs only, no deploy. | docs-agents | 24a6f35 | none | none
 - 2026-12-15 06:57 CT | Grok Bot | Added /privacy/ and /terms/ pages, footer links and sitemap entries. | main (from legal-pages) | f49a86a | e1450f9d | d88638a9
 - 2026-12-10 11:36 CT | Grok Bot | Redesign v3 live, with the AI and YouTube sections restored and the versioned CSS link. | main (from redesign-v3) | 7fc223f | d88638a9 | b4fb9bba

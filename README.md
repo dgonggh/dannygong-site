@@ -10,7 +10,7 @@ The page covers custom websites for businesses, featured client work, how AI is 
 - Hosted on [Cloudflare Pages](https://pages.cloudflare.com/). DNS for `dannygong.com` is on Cloudflare.
 - Security and cache headers are set in `_headers`, including a strict Content-Security-Policy that allows only this site's own scripts and Cloudflare Turnstile.
 - Fonts are self-hosted (Inter Tight and Newsreader, both SIL Open Font License). Portfolio screenshots are WebP at 640w and 1100w.
-- Contact is a short form protected by Cloudflare Turnstile. No email address is published on the page or in this repository. There are no analytics.
+- Contact is a short form protected by Cloudflare Turnstile. The only email address published on the site is dannygong@dannygong.com, on the privacy and terms pages. There are no analytics.
 - `functions/api/lead.js` checks Turnstile, a honeypot, and rate limits, saves each lead to Cloudflare D1, and emails it through a small mailer Worker (`mailer/`) using Cloudflare Email Sending.
 - `functions/admin/leads.js` is a password-protected lead list (Basic Auth, rate-limited, never indexed).
 - Secrets (Turnstile secret, admin password, recipient address) live only in Cloudflare, never in this repo.

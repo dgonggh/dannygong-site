@@ -70,7 +70,7 @@ This updates `index.html`, `404.html`, `assets/css/style.css`, `_headers`, `robo
 
 ## Deploy
 
-The site is deployed to Cloudflare Pages from the repository root. There is no Pages build command; the committed HTML, CSS, and assets are the output. After a content change, regenerate if needed, commit the updated files, and deploy that tree to Pages.
+The site is deployed to Cloudflare Pages from the repository root. There is no Pages build command; the committed HTML, CSS, and assets are the output. After a content change, regenerate if needed, commit the updated files, and deploy that tree to Pages. Commit and merge to GitHub main first, then deploy only after Danny's yes. See `AGENTS.md` for the full workflow and the Change log.
 
 ## License
 

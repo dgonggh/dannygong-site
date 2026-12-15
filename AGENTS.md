@@ -57,7 +57,7 @@ Building or uploading from an older copy wipes these out.
 - This Change log is the only log for the site. Other docs point here.
 
 ## Change log (newest first)
-- 2026-12-15 09:57 CT | Grok Bot | Added AGENTS.md and CLAUDE.md, and the GitHub-first deploy step in README. Docs only, no deploy. | docs-agents | this commit (see git log) | none | none
+- 2026-12-15 09:57 CT | Grok Bot | Added AGENTS.md and CLAUDE.md, and the GitHub-first deploy step in README. Docs only, no deploy. | docs-agents | 24a6f35 | none | none
 - 2026-12-15 06:57 CT | Grok Bot | Added /privacy/ and /terms/ pages, footer links and sitemap entries. | main (from legal-pages) | f49a86a | e1450f9d | d88638a9
 - 2026-12-10 11:36 CT | Grok Bot | Redesign v3 live, with the AI and YouTube sections restored and the versioned CSS link. | main (from redesign-v3) | 7fc223f | d88638a9 | b4fb9bba
 - 2026-12-10 08:01 CT | Grok Bot | Compact More projects list, Triforce Auto Repair and smaller UI scale went live. | main | bc6846a | b4fb9bba | none

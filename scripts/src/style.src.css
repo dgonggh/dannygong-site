@@ -326,3 +326,20 @@ section { padding: 56px 0; }
   .work, .contact, .site-footer { background: #fff; color: #000; }
   .work h2, .work h3, .contact h2, .more-list a, .more-name, .client-list { color: #000; }
 }
+
+/* Footer legal links */
+.foot-legal { display: flex; gap: 20px; }
+.foot-legal a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 4px; color: var(--on-dark-muted); text-decoration: none; }
+.foot-legal a:hover { color: var(--on-dark); }
+@media (min-width: 760px) { .foot-legal a { min-height: 36px; } }
+
+/* Privacy and terms pages */
+.legal { padding: 48px 0 64px; }
+.legal-body { max-width: 720px; }
+.legal h1 { font-size: clamp(30px, 5vw, 40px); }
+.legal .lede { margin-top: 12px; }
+.legal h2 { font-size: clamp(19px, 2.2vw, 22px); margin: 32px 0 8px; }
+.legal p { line-height: 1.6; color: var(--text); }
+.legal p + p { margin-top: 10px; }
+.legal .eyebrow { margin-bottom: 10px; }
+.legal a { color: var(--ink); text-underline-offset: 3px; }

@@ -98,6 +98,7 @@ def footer(home=True):
     </div>
     <div class="foot-bottom">
       <p>© 2026 Danny Gong · Austin, Texas</p>
+      <nav class="foot-legal" aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
       <a href="#top">Back to top</a>
     </div>
   </div>
@@ -466,6 +467,69 @@ def minify_css(css):
     css = css.replace(";}", "}")
     return css.strip() + "\n"
 
+PRIVACY_EMAIL = "dannygong@dannygong.com"
+
+def legal_page(slug, title, desc, body):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+{head(title, desc, SITE + slug + "/")}
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+{header(home=False)}
+<main id="main">
+  <section class="legal" aria-labelledby="legal-title">
+    <div class="container legal-body">
+      <p class="eyebrow">Last updated December 15, 2026</p>
+{body}
+    </div>
+  </section>
+</main>
+{footer(home=False)}
+<script src="/assets/js/nav.js?v={ASSET_V}" defer></script>
+</body>
+</html>
+'''
+
+def build_privacy():
+    m = f'<a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>'
+    body = f'''      <h1 id="legal-title">Privacy</h1>
+      <p class="lede">This page explains what dannygong.com collects and how it is used.</p>
+
+      <h2>Contact form</h2>
+      <p>If you use the contact form, it asks for your name and email address. Your phone number, business website and message are optional. The form also sends the topic of your inquiry, if you picked one, and the page you sent it from.</p>
+      <p>When you send the form, your message is stored in a database on Cloudflare and emailed to me so I can reply. The database record also includes the date and time, your browser’s user agent string, and a scrambled (hashed) form of your IP address. The hashed IP address is used to limit how often the form can be sent, to reduce spam.</p>
+
+      <h2>Spam protection</h2>
+      <p>The contact form uses Cloudflare Turnstile to tell people apart from automated spam. Turnstile is loaded from Cloudflare when you use the form.</p>
+
+      <h2>Analytics and logs</h2>
+      <p>This site does not run its own analytics scripts and does not set its own cookies. The site is hosted on Cloudflare, which keeps standard server logs of requests, such as the page requested, the time, and technical details of the connection.</p>
+
+      <h2>No selling of data</h2>
+      <p>I do not sell your information.</p>
+
+      <h2>Deletion requests</h2>
+      <p>To ask for your contact form information to be deleted, or to ask what is stored about you, email {m}.</p>'''
+    return legal_page("privacy", "Privacy | Danny Gong", "How dannygong.com handles information sent through the contact form.", body)
+
+def build_terms():
+    m = f'<a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>'
+    body = f'''      <h1 id="legal-title">Terms</h1>
+      <p class="lede">These terms apply to your use of dannygong.com.</p>
+
+      <h2>Informational content</h2>
+      <p>This website is a portfolio. Its content describes my work and services and is provided for general information only.</p>
+
+      <h2>No guarantee or warranty</h2>
+      <p>The site is provided as is, without warranties of any kind. I do not guarantee that the site will always be available or free of errors, or that any result described here will apply to your project.</p>
+
+      <h2>Linked client sites</h2>
+      <p>This site links to websites I built for clients and to other websites. Those sites belong to their owners, and I am not responsible for their content.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about these terms can be sent to {m} or through the <a href="/#contact">contact form</a>.</p>'''
+    return legal_page("terms", "Terms | Danny Gong", "Terms for using dannygong.com.", body)
+
 def build_misc():
     (OUT / "assets/css").mkdir(parents=True, exist_ok=True)
     (OUT / "assets/css/style.css").write_text(minify_css((SRC / "style.src.css").read_text()), encoding="utf-8")
@@ -477,6 +541,14 @@ def build_misc():
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>{SITE}privacy/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>{SITE}terms/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
 ''')
@@ -514,8 +586,11 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(build_index(), encoding="utf-8")
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
+    for slug, fn in (("privacy", build_privacy), ("terms", build_terms)):
+        (OUT / slug).mkdir(exist_ok=True)
+        (OUT / slug / "index.html").write_text(fn(), encoding="utf-8")
     build_misc()
-    print("updated index.html, 404.html, assets/css/style.css, _headers, robots.txt, sitemap.xml, llms.txt")
+    print("updated index.html, 404.html, privacy/index.html, terms/index.html, assets/css/style.css, _headers, robots.txt, sitemap.xml, llms.txt")
 
 if __name__ == "__main__":
     main()

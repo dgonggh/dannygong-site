@@ -34,7 +34,7 @@ SOCIALS = [
     ("youtube", "@alohalifenow6305", "YouTube (@alohalifenow6305)", "https://www.youtube.com/@alohalifenow6305"),
 ]
 GITHUB = "https://github.com/dgonggh"
-SAME_AS = [LINKEDIN, GITHUB] + [s[3] for s in SOCIALS if s[0] == "youtube"]
+SAME_AS = [LINKEDIN, GITHUB] + [s[3] for s in SOCIALS if s[3] != LINKEDIN]
 
 CAPABILITIES = ["Custom builds", "Cloudflare Pages and Workers", "SEO built in", "Lead capture", "Multilingual", "AI-assisted workflows"]
 

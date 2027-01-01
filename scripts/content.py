@@ -33,7 +33,8 @@ SOCIALS = [
     ("youtube", "@DeafJapanTV", "YouTube (@DeafJapanTV)", "https://www.youtube.com/@DeafJapanTV"),
     ("youtube", "@alohalifenow6305", "YouTube (@alohalifenow6305)", "https://www.youtube.com/@alohalifenow6305"),
 ]
-SAME_AS = [s[3] for s in SOCIALS]
+GITHUB = "https://github.com/dgonggh"
+SAME_AS = [LINKEDIN, GITHUB] + [s[3] for s in SOCIALS if s[0] == "youtube"]
 
 CAPABILITIES = ["Custom builds", "Cloudflare Pages and Workers", "SEO built in", "Lead capture", "Multilingual", "AI-assisted workflows"]
 
@@ -57,6 +58,12 @@ ABOUT_ROLES = [
     ("ASL interpreter", "RID-certified (CI), and owner of New Media Interpreting LLC."),
     ("Realtor", "Licensed in Texas and New York, and agent recruiter for Graceful World Realty."),
     ("YouTube creator", "Three channels on sign language, interpreting and life in Hawaiʻi."),
+]
+SERVICE_AREA_INTRO = "I build websites and AI tools for clients across the US, including Texas, Hawaii, and New York."
+SERVICE_AREA_EXAMPLES = [
+    ("Texas", "Woof Meow Buddy, a pet-care business in Austin."),
+    ("Hawaii", "Honolulu Home Build, a renovation business, and the Hoʻopili Homes community guide."),
+    ("New York", "Graceful World Realty and Triforce Auto Repair, both in New York City."),
 ]
 FOOTER_LINE = "Custom websites for small businesses."
 

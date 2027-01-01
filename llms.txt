@@ -8,6 +8,7 @@
 
 ## Service
 - Websites for businesses: custom design and build on Cloudflare Pages and Workers, fast pages, SEO, lead capture, multilingual sites, and AI-assisted workflows with human approval.
+- Service area: US-wide. Danny Gong builds websites and AI tools for clients across the United States, including Texas, Hawaii, and New York.
 
 ## Work (built for clients and portfolio projects)
 - [Graceful World Realty](https://gracefulpark.com): A full revamp of the website for Graceful World Realty, a real estate brokerage serving Queens and NYC.

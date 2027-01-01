@@ -211,6 +211,9 @@ def upcoming(u):
         </article>'''
 
 def person_ld():
+    us = {"@type": "Country", "name": "United States"}
+    skills = ["Web development", "SEO", "AI search optimization", "AI assistants",
+              "AI-assisted workflows", "Cloudflare", "American Sign Language interpreting", "Real estate"]
     return {
       "@context": "https://schema.org",
       "@graph": [
@@ -222,9 +225,20 @@ def person_ld():
           "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}},
           "worksFor": {"@type": "Organization", "name": "New Media Interpreting LLC", "url": NMI_URL},
           "knowsLanguage": ["English", "American Sign Language", "Japanese Sign Language", "International Sign"],
-          "knowsAbout": ["Web development", "Website SEO", "AI-assisted workflows", "Cloudflare", "American Sign Language interpreting", "Real estate"],
+          "knowsAbout": skills,
+          "areaServed": us,
           "sameAs": SAME_AS,
           "mainEntityOfPage": SITE,
+        },
+        {
+          "@type": "ProfessionalService", "@id": SITE + "#service", "name": "Danny Gong",
+          "url": SITE,
+          "description": "Danny Gong builds websites and AI tools for clients across the US, including Texas, Hawaii, and New York.",
+          "founder": {"@id": SITE + "#person"},
+          "provider": {"@id": SITE + "#person"},
+          "areaServed": {"@type": "Country", "name": "United States"},
+          "knowsAbout": ["Web development", "SEO", "AI search optimization", "AI assistants"],
+          "sameAs": list(SAME_AS),
         },
         {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": "Danny Gong", "inLanguage": "en-US", "publisher": {"@id": SITE + "#person"}},
       ],
@@ -293,6 +307,8 @@ def build_index():
         </article>'''
     roles = "".join(f'''
           <li><h3>{esc(t)}</h3><p>{tq(d)}</p></li>''' for t, d in ABOUT_ROLES)
+    service_examples = "".join(f"""
+          <li><h3>{esc(region)}</h3><p>{tq(example)}</p></li>""" for region, example in SERVICE_AREA_EXAMPLES)
     ld = json.dumps(person_ld(), ensure_ascii=False, indent=2)
     extra = f'  <script type="application/ld+json">\n{ld}\n  </script>\n'
     return f'''<!DOCTYPE html>
@@ -361,6 +377,18 @@ def build_index():
         <p>{tq(SERVICES_CTA_TEXT)}</p>
         <a class="btn btn-light" href="#contact" data-topic="Website for my business">{esc(SERVICES_CTA_BUTTON)}</a>
       </div>
+    </div>
+  </section>
+
+  <section id="service-area" class="service-area" aria-labelledby="service-area-title">
+    <div class="container about-grid">
+      <div>
+        <p class="kicker">Service area</p>
+        <h2 id="service-area-title">Who I work with</h2>
+        <p class="lead">{tq(SERVICE_AREA_INTRO)}</p>
+      </div>
+      <ul class="role-list">{service_examples}
+      </ul>
     </div>
   </section>
 
@@ -540,7 +568,7 @@ def build_misc():
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{SITE}</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -557,7 +585,7 @@ def build_misc():
     lines = ["# Danny Gong", "",
              "> Web developer and AI specialist in Austin, Texas, since 2025. Builds custom, fast, SEO-ready websites for businesses. Also an ASL interpreter (owner of New Media Interpreting LLC), Texas realtor, and YouTube creator.", "",
              "## Contact", "- Contact form: " + SITE + "#contact", f"- LinkedIn: {LINKEDIN}", "",
-             "## Service", "- Websites for businesses: custom design and build on Cloudflare Pages and Workers, fast pages, SEO, lead capture, multilingual sites, and AI-assisted workflows with human approval.", "",
+             "## Service", "- Websites for businesses: custom design and build on Cloudflare Pages and Workers, fast pages, SEO, lead capture, multilingual sites, and AI-assisted workflows with human approval.", "- Service area: US-wide. Danny Gong builds websites and AI tools for clients across the United States, including Texas, Hawaii, and New York.", "",
              "## Work (built for clients and portfolio projects)"]
     for p in PROJECTS:
         lines.append(f"- [{p['title']}]({p['url']}): {p['desc']}")

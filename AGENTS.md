@@ -7,7 +7,7 @@ This applies to any ChatGPT model (Astra, Codex or any other), any Claude model 
 - Main may be ahead of live. See item 14.
 - Repo: `dgonggh/dannygong-site` on GitHub. This is the only public repo among Danny's sites, so be careful what you commit.
 - Hosting: Cloudflare Pages project `dannygong-site`. Its production branch is `main`. The project uses Direct Upload and is not connected to GitHub for auto deploy.
-- Live as of Dec 15, 2026: production deploy `e1450f9d` from `main` commit `f49a86a`.
+- Live as of Jan 1, 2027: production deploy `9e1d6dbf` from `main` commit `4535f7f`.
 
 ## What is live that older copies lack
 - Redesign v3 homepage: pill header with a phone menu, offer-first hero with laptop and phone mockups, dark Work band, and all social links only in the footer.
@@ -61,6 +61,10 @@ Building or uploading from an older copy wipes these out.
 - This Change log is the only log for the site. Other docs point here.
 
 ## Change log (newest first)
+- 2027-01-01 10:09 CT | Grok Bot | Restored approved production deployment 9e1d6dbf after rollback caused by an exact HTML comparison; Cloudflare had injected its analytics script. Final live checks passed. | main | 4535f7f | 9e1d6dbf-f426-4092-aad2-374e5375dd95 | b8423098-bc4e-4108-b37f-9f99cf9a943f
+- 2027-01-01 10:07 CT | Grok Bot | Rolled production back after one live exact HTML comparison failed. | main | af1067a | b8423098-bc4e-4108-b37f-9f99cf9a943f | b8423098-bc4e-4108-b37f-9f99cf9a943f
+- 2027-01-01 10:06 CT | Grok Bot | Deployed nationwide clients section and structured data to production after Danny approved go-live. | main (from feat/nationwide-clients-2027-01-01) | 4535f7f | 9e1d6dbf-f426-4092-aad2-374e5375dd95 | b8423098-bc4e-4108-b37f-9f99cf9a943f
+- 2027-01-01 10:05 CT | Grok Bot | Deployed preview with all nine profile links restored. | feat/nationwide-clients-2027-01-01 | 942dfde | fc612b69-80d7-48bb-ab6f-58c201bb10c5 | b8423098-bc4e-4108-b37f-9f99cf9a943f
 - 2027-01-01 10:04 CT | Grok Bot | Restored X, TikTok, Facebook and Instagram to Person and ProfessionalService sameAs, as approved by Danny for go-live. Saved current production deployment as rollback. | feat/nationwide-clients-2027-01-01 | see git history | none | b8423098-bc4e-4108-b37f-9f99cf9a943f
 - 2027-01-01 09:59 CT | Grok Bot | Uploaded nationwide clients branch preview. No production deploy. | feat/nationwide-clients-2027-01-01 | 44091cb | 9a09916f-bce7-4a57-956a-857de55621a8 | b8423098-bc4e-4108-b37f-9f99cf9a943f
 - 2027-01-01 09:57 CT | Grok Bot | Added Who I work with section, nationwide structured data and llms.txt service area. Preview only. | feat/nationwide-clients-2027-01-01 | see git history | none | b8423098-bc4e-4108-b37f-9f99cf9a943f

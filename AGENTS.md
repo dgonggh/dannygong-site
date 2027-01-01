@@ -61,6 +61,9 @@ Building or uploading from an older copy wipes these out.
 - This Change log is the only log for the site. Other docs point here.
 
 ## Change log (newest first)
+- 2027-01-01 10:04 CT | Grok Bot | Restored X, TikTok, Facebook and Instagram to Person and ProfessionalService sameAs, as approved by Danny for go-live. Saved current production deployment as rollback. | feat/nationwide-clients-2027-01-01 | see git history | none | b8423098-bc4e-4108-b37f-9f99cf9a943f
+- 2027-01-01 09:59 CT | Grok Bot | Uploaded nationwide clients branch preview. No production deploy. | feat/nationwide-clients-2027-01-01 | 44091cb | 9a09916f-bce7-4a57-956a-857de55621a8 | b8423098-bc4e-4108-b37f-9f99cf9a943f
+- 2027-01-01 09:57 CT | Grok Bot | Added Who I work with section, nationwide structured data and llms.txt service area. Preview only. | feat/nationwide-clients-2027-01-01 | see git history | none | b8423098-bc4e-4108-b37f-9f99cf9a943f
 - 2026-12-31 23:00 CT | Grok Bot | Prepared IndexNow key file, submission script and public-file staging; corrected homepage sitemap lastmod to 2026-12-15. Preview only, no URLs submitted. | feat/indexnow-2026-12-31 | see git history | none | e1450f9d
 - 2026-12-15 13:38 CT | Grok Bot | Added items 13 (never upload docs, check /AGENTS.md is 404) and 14 (main may be ahead of live), updated the main and live wording, and fixed the README email line. Updated the local deploy script to skip docs. Docs only, no deploy. | docs-agents-2 | 72d541e | none | none
 - 2026-12-15 09:57 CT | Grok Bot | Added AGENTS.md and CLAUDE.md, and the GitHub-first deploy step in README. Docs only, no deploy. | docs-agents | 24a6f35 | none | none

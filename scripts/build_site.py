@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the static site (HTML, CSS, and SEO files) at the repository root."""
-import html, json, re, sys
+import argparse, html, json, re, shutil, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from content import *
@@ -533,12 +533,14 @@ def build_terms():
 def build_misc():
     (OUT / "assets/css").mkdir(parents=True, exist_ok=True)
     (OUT / "assets/css/style.css").write_text(minify_css((SRC / "style.src.css").read_text()), encoding="utf-8")
+    key_file = indexnow_key_file()
+    shutil.copyfile(key_file, OUT / key_file.name)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     (OUT / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{SITE}</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -581,8 +583,62 @@ def build_misc():
 /assets/css/*
   Cache-Control: public, max-age=86400
 """)
+    with (OUT / "_headers").open("a", encoding="utf-8") as headers:
+        headers.write(f"\n/{key_file.name}\n  Content-Type: text/plain; charset=utf-8\n")
+
+
+def indexnow_key_file():
+    sources = [p for p in SRC.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem)]
+    if len(sources) != 1:
+        raise SystemExit("Expected exactly one IndexNow key file in scripts/src/")
+    source = sources[0]
+    if source.read_bytes() != source.stem.encode("utf-8"):
+        raise SystemExit("The IndexNow key file must contain only its filename key")
+    return source
+
+
+def stage_deploy(destination):
+    """Copy only public site files into a new or empty upload directory."""
+    dest = Path(destination).resolve()
+    if dest == ROOT or ROOT in dest.parents or dest in ROOT.parents:
+        raise SystemExit("Choose a staging directory outside the repository")
+    if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
+        raise SystemExit("The staging directory must be new or empty")
+
+    files = [
+        "index.html", "404.html", "privacy/index.html", "terms/index.html",
+        "_headers", "apple-touch-icon.png", "favicon.ico", "favicon.svg",
+        "llms.txt", "robots.txt", "sitemap.xml", "_worker.js",
+        indexnow_key_file().name,
+    ]
+    tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "assets"], cwd=ROOT).decode("utf-8").split("\0")
+    for path in sorted(ROOT / name for name in tracked if name):
+        rel = path.relative_to(ROOT)
+        if path.is_symlink():
+            raise SystemExit(f"Refusing to stage a symbolic link: {rel}")
+        if not path.is_file():
+            continue
+        if any(part.startswith(".") or part == "docs" for part in rel.parts):
+            continue
+        if path.suffix.lower() in (".md", ".pyc"):
+            continue
+        files.append(rel.as_posix())
+
+    for name in files:
+        source = OUT / name
+        if source.is_symlink() or not source.is_file():
+            raise SystemExit(f"Missing deployment file: {name}. Build the worker first with scripts/build_worker.sh.")
+    for name in files:
+        target = dest / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(OUT / name, target)
+    print(f"staged {len(files)} public files in {dest}")
+
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", metavar="DIR", help="also copy only public site files to a new or empty upload directory")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(build_index(), encoding="utf-8")
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
@@ -590,7 +646,9 @@ def main():
         (OUT / slug).mkdir(exist_ok=True)
         (OUT / slug / "index.html").write_text(fn(), encoding="utf-8")
     build_misc()
-    print("updated index.html, 404.html, privacy/index.html, terms/index.html, assets/css/style.css, _headers, robots.txt, sitemap.xml, llms.txt")
+    print("updated index.html, 404.html, privacy/index.html, terms/index.html, assets/css/style.css, _headers, robots.txt, sitemap.xml, llms.txt and " + indexnow_key_file().name)
+    if args.stage:
+        stage_deploy(args.stage)
 
 if __name__ == "__main__":
     main()

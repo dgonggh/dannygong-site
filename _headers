@@ -13,3 +13,6 @@
 
 /assets/css/*
   Cache-Control: public, max-age=86400
+
+/18559ec96141a37427d89999238de0d9.txt
+  Content-Type: text/plain; charset=utf-8
